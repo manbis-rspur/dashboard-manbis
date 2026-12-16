@@ -13,6 +13,13 @@
   --color-oker: #7e5615;
   --color-merah: #8c3a34;
 
+  /* Biru untuk penanda "Pengganti" di Jadwal Dokter. Nadanya
+     sengaja disamakan dengan hijau dan merah bata di atas --
+     sama-sama teredam -- supaya tidak ada satu penanda pun yang
+     berteriak lebih keras dari yang lain di satu baris jadwal. */
+  --color-biru: #2a4f7c;
+  --color-biru-muda: #dee7f1;
+
   --font-sans: var(--font-plex-sans), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
