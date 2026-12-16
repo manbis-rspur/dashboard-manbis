@@ -9,6 +9,7 @@ import {
 } from "@/lib/pengguna-actions";
 import { hasilAwal } from "@/lib/hasil";
 import { aturAkses } from "@/lib/komplain-actions";
+import { MODUL } from "@/lib/modul";
 
 export type BarisPengguna = {
   id: number;
@@ -18,7 +19,8 @@ export type BarisPengguna = {
   peran: string;
   aktif: boolean;
   punyaAkun: boolean;
-  bolehKomplain: boolean;
+  /** Kode modul yang izinnya sudah dipegang orang ini. */
+  modul: string[];
 };
 
 const gayaInput =
@@ -134,29 +136,35 @@ export function DaftarPengguna({ daftar }: { daftar: BarisPengguna[] }) {
               <KendaliPeran pengguna={p} />
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-garis pt-3">
+            <div className="border-t border-garis pt-3">
               {p.peran === "Admin" ? (
                 <p className="text-sm text-tinta-3">
                   Sebagai Admin, berhak membuka semua modul.
                 </p>
               ) : (
-                <form action={aturAkses}>
-                  <input type="hidden" name="pengguna_id" value={p.id} />
-                  <input type="hidden" name="modul" value="komplain" />
-                  <input type="hidden" name="beri" value={String(!p.bolehKomplain)} />
-                  <button
-                    type="submit"
-                    className={`rounded px-3 py-1.5 text-sm font-medium ${
-                      p.bolehKomplain
-                        ? "bg-hijau-muda text-hijau"
-                        : "border border-garis text-tinta-3 hover:bg-permukaan-2"
-                    }`}
-                  >
-                    {p.bolehKomplain
-                      ? "Boleh buka Komplain Pasien"
-                      : "Beri izin Komplain Pasien"}
-                  </button>
-                </form>
+                <div className="flex flex-wrap gap-2">
+                  {MODUL.map((m) => {
+                    const punya = p.modul.includes(m.kode);
+                    return (
+                      <form action={aturAkses} key={m.kode}>
+                        <input type="hidden" name="pengguna_id" value={p.id} />
+                        <input type="hidden" name="modul" value={m.kode} />
+                        <input type="hidden" name="beri" value={String(!punya)} />
+                        <button
+                          type="submit"
+                          title={m.keterangan}
+                          className={`rounded px-3 py-1.5 text-sm font-medium ${
+                            punya
+                              ? "bg-hijau-muda text-hijau"
+                              : "border border-garis text-tinta-3 hover:bg-permukaan-2"
+                          }`}
+                        >
+                          {m.nama}
+                        </button>
+                      </form>
+                    );
+                  })}
+                </div>
               )}
             </div>
 

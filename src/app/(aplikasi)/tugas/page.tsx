@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Ikon, { type NamaIkon } from "@/components/ikon";
 import { wajibLogin } from "@/lib/auth";
-import { punyaIzin } from "@/lib/akses";
+import { punyaIzin, tolakJikaCumaJadwal } from "@/lib/akses";
 import { createClient } from "@/lib/supabase/server";
 import {
   MASIH_TERBUKA,
@@ -34,6 +34,10 @@ const KELOMPOK: Record<Kelompok, { judul: string; ikon: NamaIkon; sunyi?: string
 };
 
 export default async function HalamanTugas() {
+  // Halaman milik unit Manajemen Bisnis. Yang hanya mengurus
+  // jadwal dikembalikan ke modulnya; menu yang disembunyikan
+  // tidak menghalangi alamat yang diketik langsung.
+  await tolakJikaCumaJadwal();
   const pengguna = await wajibLogin();
   const kini = hitungHariIni();
 

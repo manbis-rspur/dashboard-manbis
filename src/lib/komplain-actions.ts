@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { gabungKategori, LAINNYA } from "@/lib/komplain-pilihan";
 import { dariIsianWaktu } from "@/lib/waktu";
 import { rapikanDenganAI } from "@/lib/bahasa-ai";
+import { KODE_MODUL } from "@/lib/modul";
 
 import type { HasilKomplain } from "@/lib/hasil";
 
@@ -404,6 +405,11 @@ export async function aturAkses(formData: FormData) {
   const penggunaId = Number(formData.get("pengguna_id"));
   const modul = String(formData.get("modul") ?? "");
   const beri = formData.get("beri") === "true";
+
+  // Nama modul yang tidak dikenal tersimpan rapi di database dan
+  // tidak pernah berlaku -- izin yang tampak diberikan padahal
+  // tidak. Lebih baik tidak terjadi apa-apa sama sekali.
+  if (!KODE_MODUL.includes(modul)) return;
 
   const supabase = await createClient();
 

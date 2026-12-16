@@ -1,8 +1,13 @@
 import { wajibLogin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { RuangObrolan, type Anggota, type Pesan } from "./ruang-obrolan";
+import { tolakJikaCumaJadwal } from "@/lib/akses";
 
 export default async function HalamanObrolan() {
+  // Halaman milik unit Manajemen Bisnis. Yang hanya mengurus
+  // jadwal dikembalikan ke modulnya; menu yang disembunyikan
+  // tidak menghalangi alamat yang diketik langsung.
+  await tolakJikaCumaJadwal();
   const saya = await wajibLogin();
   const supabase = await createClient();
 
