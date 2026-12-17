@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { bolehAkses, wajibAkses } from "@/lib/akses";
+import { TautanPublik } from "./tautan-publik";
 import { createClient } from "@/lib/supabase/server";
 import { hariIni } from "@/lib/tugas";
 import {
@@ -43,6 +44,9 @@ export default async function HalamanJadwal({
 }: PageProps<"/jadwal">) {
   await wajibAkses("jadwal");
   const bolehUbah = await bolehAkses("jadwal_ubah");
+  const { data: tokenPublik } = bolehUbah
+    ? await (await createClient()).rpc("jd_token_baca")
+    : { data: null };
 
   const q = await searchParams;
   const kini = hariIni();
@@ -81,11 +85,11 @@ export default async function HalamanJadwal({
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Jadwal Dokter</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Jadwal Dokter
+          </h1>
           <p className="mt-1 text-tinta-2">
-            {mingguan
-              ? "Jadwal tetap Senin sampai Minggu."
-              : sebutTanggal(tgl)}
+            {mingguan ? "Jadwal tetap Senin sampai Minggu." : sebutTanggal(tgl)}
           </p>
         </div>
         {bolehUbah && (
@@ -116,6 +120,10 @@ export default async function HalamanJadwal({
         <JadwalMingguan tgl={tgl} poli={poli} cari={cari} />
       ) : (
         <JadwalHarian tgl={tgl} poli={poli} cari={cari} />
+      )}
+
+      {typeof tokenPublik === "string" && tokenPublik && (
+        <TautanPublik token={tokenPublik} />
       )}
     </div>
   );
@@ -208,7 +216,10 @@ async function JadwalHarian({
                   />
                 )}
                 {b.jenis === "eksekutif" && (
-                  <Penanda warna="bg-permukaan-2 text-tinta-2" anak="Eksekutif" />
+                  <Penanda
+                    warna="bg-permukaan-2 text-tinta-2"
+                    anak="Eksekutif"
+                  />
                 )}
                 {b.operasi && (
                   <Penanda warna="bg-permukaan-2 text-tinta-2" anak="OK" />
