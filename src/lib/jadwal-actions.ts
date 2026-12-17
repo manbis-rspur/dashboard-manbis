@@ -5,9 +5,9 @@ import { bolehAkses } from "@/lib/akses";
 import { getPenggunaAktif } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
-import type { Hasil } from "@/lib/hasil";
+import type { Hasil, HasilCatat } from "@/lib/hasil";
 
-export type { Hasil };
+export type { Hasil, HasilCatat };
 
 /**
  * Siapa yang boleh mengubah data jadwal.
@@ -320,4 +320,234 @@ export async function aktifkanDokter(formData: FormData) {
     .eq("id", id);
 
   segarkan(id);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Catat perubahan jadwal                                             */
+/* ------------------------------------------------------------------ */
+
+/** Sehari sebelum tanggal ini, dihitung di UTC. */
+function sehariSebelum(iso: string): string {
+  const [t, b, h] = iso.split("-").map(Number);
+  const d = new Date(Date.UTC(t, b - 1, h));
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+const TANGGAL = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Mencatat perubahan jadwal.
+ *
+ * Dua jenis ditangani di sini:
+ *
+ *   sementara -- tidak menyentuh jadwal tetap sama sekali. Hanya
+ *     satu baris catatan; jd_jadwal_pada yang menerapkannya saat
+ *     jadwal sebuah tanggal diminta. Jadi membatalkannya nanti
+ *     cukup mengubah statusnya, tanpa perlu menyusun ulang apa pun.
+ *
+ *   tetap -- jadwal tetapnya memang berubah. Sesi lama TIDAK
+ *     dihapus, hanya ditutup sehari sebelum jadwal baru berlaku,
+ *     lalu sesi barunya dibuat. Dengan begitu jadwal bulan lalu
+ *     tetap bisa dibuka apa adanya, dan rekap bulanan tidak
+ *     berubah isi hanya karena ada perubahan hari ini.
+ *
+ * Dokter baru dan resign tidak lewat sini: keduanya sudah punya
+ * jalannya sendiri di halaman Data Dokter, dan menduakannya berarti
+ * dua tempat yang bisa berbeda perilaku.
+ */
+export async function catatPerubahan(
+  _s: HasilCatat,
+  formData: FormData,
+): Promise<HasilCatat> {
+  const galat = await pastikanBolehUbah();
+  if (galat) return { pesan: galat, id: null };
+
+  const pengguna = await getPenggunaAktif();
+  const dokterId = Number(formData.get("dokter_id"));
+  const jenis = teks(formData, "jenis");
+
+  if (!dokterId) return { pesan: "Dokter wajib dipilih.", id: null };
+  if (jenis !== "sementara" && jenis !== "tetap") {
+    return { pesan: "Jenis perubahan belum dipilih.", id: null };
+  }
+
+  const modeTanggal = teks(formData, "mode_tanggal") === "daftar" ? "daftar" : "rentang";
+  const daftarTanggal = formData
+    .getAll("tanggal_list")
+    .map(String)
+    .map((t) => t.trim())
+    .filter((t) => TANGGAL.test(t));
+  const mulai = teksAtauNull(formData, "tanggal_mulai");
+  const selesai = teksAtauNull(formData, "tanggal_selesai");
+
+  const semuaSesi = formData.get("semua_sesi") !== "pilih";
+  const sesiIds = formData.getAll("sesi_ids").map(Number).filter(Boolean);
+
+  const jamBaru = teksAtauNull(formData, "jam_mulai_baru");
+  const jamSelesaiBaru = teksAtauNull(formData, "jam_selesai_baru");
+
+  const supabase = await createClient();
+
+  /* ---------- pemeriksaan yang berlaku untuk keduanya ---------- */
+
+  if (!semuaSesi && sesiIds.length === 0) {
+    return { pesan: "Pilih minimal satu sesi, atau pilih semua sesi.", id: null };
+  }
+
+  if (jenis === "sementara") {
+    const aksi = teks(formData, "aksi");
+    if (!["tutup", "ganti_jam", "pengganti"].includes(aksi)) {
+      return { pesan: "Pilih dulu: tutup, ganti jam, atau digantikan dokter lain.", id: null };
+    }
+
+    if (modeTanggal === "daftar" && daftarTanggal.length === 0) {
+      return { pesan: "Isi minimal satu tanggal.", id: null };
+    }
+    if (modeTanggal === "rentang" && !mulai) {
+      return { pesan: "Tanggal mulai wajib diisi.", id: null };
+    }
+    if (mulai && selesai && selesai < mulai) {
+      return { pesan: "Tanggal selesai mendahului tanggal mulai.", id: null };
+    }
+
+    if (aksi === "ganti_jam") {
+      if (!jamBaru || !jamSelesaiBaru) {
+        return { pesan: "Jam baru wajib diisi untuk perubahan ganti jam.", id: null };
+      }
+      if (jamSelesaiBaru <= jamBaru) {
+        return { pesan: "Jam selesai harus lebih malam dari jam mulai.", id: null };
+      }
+    }
+
+    const penggantiId = Number(formData.get("pengganti_dokter_id")) || null;
+    if (aksi === "pengganti") {
+      if (!penggantiId) return { pesan: "Pilih dokter penggantinya.", id: null };
+      if (penggantiId === dokterId) {
+        return { pesan: "Dokter pengganti tidak boleh orang yang sama.", id: null };
+      }
+    }
+
+    const { data, error } = await supabase
+      .from("jd_perubahan")
+      .insert({
+        jenis: "sementara",
+        aksi,
+        dokter_id: dokterId,
+        mode_tanggal: modeTanggal,
+        tanggal_mulai: modeTanggal === "daftar" ? null : mulai,
+        tanggal_selesai: modeTanggal === "daftar" ? null : selesai,
+        tanggal_list: modeTanggal === "daftar" ? daftarTanggal : null,
+        semua_sesi: semuaSesi,
+        sesi_ids: semuaSesi ? null : sesiIds,
+        jam_mulai_baru: aksi === "ganti_jam" ? jamBaru : null,
+        jam_selesai_baru: aksi === "ganti_jam" ? jamSelesaiBaru : null,
+        pengganti_dokter_id: aksi === "pengganti" ? penggantiId : null,
+        sumber_info: teksAtauNull(formData, "sumber_info"),
+        sumber_tanggal: teksAtauNull(formData, "sumber_tanggal"),
+        catatan: teksAtauNull(formData, "catatan"),
+        perlu_video: formData.get("perlu_video") === "on",
+        created_by: pengguna?.id ?? null,
+      })
+      .select("id")
+      .single();
+
+    if (error) return { pesan: `Gagal menyimpan: ${error.message}`, id: null };
+
+    segarkan(dokterId);
+    return { pesan: null, id: data.id };
+  }
+
+  /* ---------- jenis tetap ---------- */
+
+  if (!mulai) return { pesan: "Tanggal mulai berlaku wajib diisi.", id: null };
+
+  const poliId = Number(formData.get("poli_id"));
+  const hari = formData.getAll("hari").map(Number).filter((h) => h >= 1 && h <= 7);
+
+  if (!poliId) return { pesan: "Poli untuk jadwal barunya wajib dipilih.", id: null };
+  if (hari.length === 0) return { pesan: "Pilih minimal satu hari untuk jadwal barunya.", id: null };
+  if (!jamBaru || !jamSelesaiBaru) {
+    return { pesan: "Jam jadwal barunya wajib diisi.", id: null };
+  }
+  if (jamSelesaiBaru <= jamBaru) {
+    return { pesan: "Jam selesai harus lebih malam dari jam mulai.", id: null };
+  }
+
+  // Catatannya dibuat lebih dulu. Kalau penyusunan sesi gagal di
+  // tengah jalan, yang tertinggal adalah catatan tanpa sesi baru --
+  // terlihat dan bisa diperbaiki. Urutan sebaliknya meninggalkan
+  // jadwal yang sudah berubah tanpa ada catatan siapa pun yang
+  // mengubahnya.
+  const { data: catatan, error: eCatat } = await supabase
+    .from("jd_perubahan")
+    .insert({
+      jenis: "tetap",
+      aksi: null,
+      dokter_id: dokterId,
+      mode_tanggal: "rentang",
+      tanggal_mulai: mulai,
+      semua_sesi: semuaSesi,
+      sesi_ids: semuaSesi ? null : sesiIds,
+      jam_mulai_baru: jamBaru,
+      jam_selesai_baru: jamSelesaiBaru,
+      sumber_info: teksAtauNull(formData, "sumber_info"),
+      sumber_tanggal: teksAtauNull(formData, "sumber_tanggal"),
+      catatan: teksAtauNull(formData, "catatan"),
+      perlu_video: formData.get("perlu_video") === "on",
+      created_by: pengguna?.id ?? null,
+    })
+    .select("id")
+    .single();
+
+  if (eCatat) return { pesan: `Gagal menyimpan: ${eCatat.message}`, id: null };
+
+  // Sesi lama ditutup sehari sebelum yang baru berlaku, bukan
+  // dihapus: jadwal bulan lalu harus tetap bisa dibuka apa adanya.
+  const akhirLama = sehariSebelum(mulai);
+  const { data: sesiLama } = await supabase
+    .from("jd_sesi")
+    .select("id, berlaku_sampai")
+    .eq("dokter_id", dokterId);
+
+  const ditutup = (sesiLama ?? [])
+    .filter((s) => semuaSesi || sesiIds.includes(s.id))
+    .filter((s) => s.berlaku_sampai === null || s.berlaku_sampai > akhirLama)
+    .map((s) => s.id);
+
+  if (ditutup.length > 0) {
+    const { error } = await supabase
+      .from("jd_sesi")
+      .update({ berlaku_sampai: akhirLama })
+      .in("id", ditutup);
+    if (error) {
+      return {
+        pesan: `Catatan tersimpan, tapi jadwal lama gagal ditutup: ${error.message}`,
+        id: catatan.id,
+      };
+    }
+  }
+
+  const { error: eSesi } = await supabase.from("jd_sesi").insert(
+    hari.map((h) => ({
+      dokter_id: dokterId,
+      poli_id: poliId,
+      hari: h,
+      jam_mulai: jamBaru,
+      jam_selesai: jamSelesaiBaru,
+      jenis: teks(formData, "jenis_sesi") === "eksekutif" ? "eksekutif" : "reguler",
+      operasi: formData.get("operasi") === "on",
+      berlaku_mulai: mulai,
+    })),
+  );
+
+  if (eSesi) {
+    return {
+      pesan: `Catatan tersimpan, tapi jadwal baru gagal dibuat: ${eSesi.message}`,
+      id: catatan.id,
+    };
+  }
+
+  segarkan(dokterId);
+  return { pesan: null, id: catatan.id };
 }
