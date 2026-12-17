@@ -102,3 +102,30 @@ export function tanggalPendek(iso: string): string {
   const [t, b, h] = iso.split("-").map(Number);
   return `${h} ${BULAN_PENDEK[b - 1]} ${t}`;
 }
+
+/**
+ * Merangkum nomor hari jadi tulisan pendek: "Senin–Jumat",
+ * "Senin, Rabu", "Senin, Rabu–Sabtu".
+ *
+ * Deretan tiga hari atau lebih dipendekkan dengan tanda pisah.
+ * Dua hari berurutan ditulis utuh — "Senin–Selasa" tidak lebih
+ * pendek dari "Senin, Selasa", hanya lebih sulit dibaca sekilas.
+ */
+export function ringkasHari(hari: number[]): string {
+  const urut = [...new Set(hari)].sort((a, b) => a - b);
+  if (urut.length === 0) return "";
+
+  const bagian: string[] = [];
+  let awal = 0;
+  for (let i = 1; i <= urut.length; i++) {
+    if (i < urut.length && urut[i] === urut[i - 1] + 1) continue;
+    const panjang = i - awal;
+    if (panjang >= 3) {
+      bagian.push(`${HARI_ISO[urut[awal] - 1]}–${HARI_ISO[urut[i - 1] - 1]}`);
+    } else {
+      for (let k = awal; k < i; k++) bagian.push(HARI_ISO[urut[k] - 1]);
+    }
+    awal = i;
+  }
+  return bagian.join(", ");
+}
