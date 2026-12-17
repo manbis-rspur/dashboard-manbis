@@ -23,3 +23,12 @@ export type Balasan = { ok: boolean; pesan: string };
  */
 export type HasilTugas = { pesan: string | null; berhasil: string | null; id: number | null };
 export const tugasAwal: HasilTugas = { pesan: null, berhasil: null, id: null };
+
+/**
+ * Hasil pencatatan perubahan jadwal, berikut id barisnya.
+ *
+ * Idnya dipakai membuka pratinjau teks konfirmasinya begitu
+ * tersimpan, tanpa orangnya perlu mencari sendiri barisnya.
+ */
+export type HasilCatat = { pesan: string | null; id: number | null };
+export const catatAwal: HasilCatat = { pesan: null, id: null };

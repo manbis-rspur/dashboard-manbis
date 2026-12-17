@@ -1,4 +1,5 @@
-import { wajibAkses } from "@/lib/akses";
+import Link from "next/link";
+import { bolehAkses, wajibAkses } from "@/lib/akses";
 import { createClient } from "@/lib/supabase/server";
 import { hariIni } from "@/lib/tugas";
 import {
@@ -41,6 +42,7 @@ export default async function HalamanJadwal({
   searchParams,
 }: PageProps<"/jadwal">) {
   await wajibAkses("jadwal");
+  const bolehUbah = await bolehAkses("jadwal_ubah");
 
   const q = await searchParams;
   const kini = hariIni();
@@ -77,13 +79,23 @@ export default async function HalamanJadwal({
 
   return (
     <div className="flex flex-col gap-5">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Jadwal Dokter</h1>
-        <p className="mt-1 text-tinta-2">
-          {mingguan
-            ? "Jadwal tetap Senin sampai Minggu."
-            : sebutTanggal(tgl)}
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Jadwal Dokter</h1>
+          <p className="mt-1 text-tinta-2">
+            {mingguan
+              ? "Jadwal tetap Senin sampai Minggu."
+              : sebutTanggal(tgl)}
+          </p>
+        </div>
+        {bolehUbah && (
+          <Link
+            href="/jadwal/perubahan/baru"
+            className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+          >
+            Catat perubahan
+          </Link>
+        )}
       </div>
 
       <TabModul

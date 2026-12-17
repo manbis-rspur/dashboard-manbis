@@ -90,3 +90,15 @@ export function perPoli<T extends { poli: string }>(
   }
   return kelompok;
 }
+
+/** Bulan singkat untuk teks WhatsApp: "22 Des 2026". */
+export const BULAN_PENDEK = [
+  "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+  "Jul", "Agu", "Sep", "Okt", "Nov", "Des",
+];
+
+/** "2026-12-22" -> "22 Des 2026" */
+export function tanggalPendek(iso: string): string {
+  const [t, b, h] = iso.split("-").map(Number);
+  return `${h} ${BULAN_PENDEK[b - 1]} ${t}`;
+}
