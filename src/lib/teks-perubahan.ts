@@ -173,3 +173,35 @@ export function teksPembatalan(arg: {
 export function tautanWhatsApp(teks: string): string {
   return `https://wa.me/?text=${encodeURIComponent(teks)}`;
 }
+
+export type Fase = "akan" | "berlaku" | "selesai";
+
+/**
+ * Perubahan ini belum mulai, sedang berjalan, atau sudah lewat.
+ *
+ * Dihitung dari tanggalnya, bukan disimpan. Status yang disimpan
+ * harus ada yang memperbaruinya tiap hari, dan pekerjaan semacam
+ * itu selalu berhenti diam-diam pada hari pertama orangnya cuti.
+ *
+ * Rentang tanpa tanggal selesai tidak pernah "selesai": selama
+ * belum ada kabar dokternya kembali, perubahan itu memang masih
+ * berlaku, dan menandainya selesai berarti berbohong kepada yang
+ * membaca daftarnya.
+ */
+export function fasePerubahan(p: Perubahan, hariIni: string): Fase {
+  const tanggal =
+    p.mode_tanggal === "daftar"
+      ? [...(p.tanggal_list ?? [])].sort()
+      : [p.tanggal_mulai, p.tanggal_selesai].filter(Boolean) as string[];
+
+  if (tanggal.length === 0) return "berlaku";
+
+  const awal = tanggal[0];
+  if (awal > hariIni) return "akan";
+
+  // Rentang berkepala terbuka: ada mulai, tidak ada selesai.
+  if (p.mode_tanggal === "rentang" && !p.tanggal_selesai) return "berlaku";
+
+  const akhir = tanggal[tanggal.length - 1];
+  return akhir < hariIni ? "selesai" : "berlaku";
+}

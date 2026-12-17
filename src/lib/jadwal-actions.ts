@@ -44,6 +44,7 @@ function teksAtauNull(formData: FormData, nama: string): string | null {
 function segarkan(id?: number) {
   revalidatePath("/jadwal");
   revalidatePath("/jadwal/dokter");
+  revalidatePath("/jadwal/perubahan");
   if (id) revalidatePath(`/jadwal/dokter/${id}`);
 }
 
@@ -550,4 +551,132 @@ export async function catatPerubahan(
 
   segarkan(dokterId);
   return { pesan: null, id: catatan.id };
+}
+
+/* ------------------------------------------------------------------ */
+/*  Centang per peran                                                  */
+/* ------------------------------------------------------------------ */
+
+/** Izin yang dituntut tiap kolom centang. */
+const IZIN_CENTANG: Record<string, string> = {
+  hfis: "jadwal_hfis",
+  website: "jadwal_web",
+  video: "jadwal_web",
+};
+
+/**
+ * Mencentang atau membatalkan centang satu kolom.
+ *
+ * Pemeriksaan izinnya sama persis dengan kebijakan RLS di migrasi
+ * 58, bukan karena dua penjaga lebih aman, tetapi karena yang di
+ * sini bisa menjelaskan diri. Tanpanya staf pendaftaran yang
+ * mencoba mencentang Website hanya melihat kotak yang kembali
+ * kosong tanpa sebab.
+ *
+ * Nama pencentang dan waktunya ikut disimpan. Bukan untuk mengawasi
+ * siapa pun: ketika jadwal di HFIS ternyata masih yang lama,
+ * pertanyaannya "kapan dicentang, sebelum atau sesudah kabar
+ * perubahan kedua" -- dan itu hanya bisa dijawab kalau waktunya
+ * tercatat.
+ */
+export async function centangTarget(
+  perubahanId: number,
+  target: string,
+  nilai: boolean,
+): Promise<string | null> {
+  const pengguna = await getPenggunaAktif();
+  if (!pengguna) return "Sesi Anda sudah berakhir. Muat ulang halaman lalu masuk lagi.";
+
+  const izin = IZIN_CENTANG[target];
+  if (!izin) return "Kolom centang tidak dikenal.";
+  if (!(await bolehAkses(izin))) {
+    return target === "hfis"
+      ? "Centang HFIS hanya untuk staf pendaftaran."
+      : "Centang Website dan Video hanya untuk Digital Marketing.";
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("jd_checklist")
+    .update({
+      selesai: nilai,
+      selesai_oleh: nilai ? pengguna.id : null,
+      selesai_at: nilai ? new Date().toISOString() : null,
+    })
+    .eq("perubahan_id", perubahanId)
+    .eq("target", target);
+
+  if (error) return "Gagal menyimpan centang. Coba lagi.";
+  segarkan();
+  revalidatePath(`/jadwal/perubahan/${perubahanId}`);
+  return null;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Pembatalan                                                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Membatalkan perubahan yang terlanjur dicatat.
+ *
+ * Barisnya tidak dihapus, hanya ditandai 'dibatalkan' beserta
+ * alasannya. Perubahan yang pernah dikabarkan ke grup WhatsApp
+ * tidak boleh hilang tanpa bekas: yang membacanya kemarin berhak
+ * menemukan jejaknya hari ini, lengkap dengan sebab ia dicabut.
+ *
+ * Hanya berlaku untuk jenis 'sementara'. Jenis itu tidak pernah
+ * menyentuh jadwal tetap, jadi membatalkannya cukup mengubah satu
+ * kolom dan jadwal langsung kembali benar dengan sendirinya.
+ *
+ * Jenis 'tetap' sengaja ditolak. Membatalkannya menuntut
+ * pengembalian sesi: menghapus yang baru dibuat dan membuka lagi
+ * yang ditutup -- padahal jd_perubahan belum menyimpan sesi mana
+ * yang mana. Menebaknya dari tanggal akan benar hampir selalu, dan
+ * "hampir" adalah kata yang tidak pantas ada di jadwal rumah sakit.
+ * Kolom pencatatnya menyusul di tahap berikutnya.
+ */
+export async function batalkanPerubahan(_s: Hasil, formData: FormData): Promise<Hasil> {
+  const galat = await pastikanBolehUbah();
+  if (galat) return { pesan: galat, berhasil: null };
+
+  const id = Number(teks(formData, "perubahan_id"));
+  if (!id) return { pesan: "Perubahan tidak ditemukan.", berhasil: null };
+
+  const alasan = teks(formData, "alasan_batal");
+  if (alasan.length < 4) {
+    return {
+      pesan: "Tulis alasan pembatalannya, supaya yang membaca nanti mengerti.",
+      berhasil: null,
+    };
+  }
+
+  const supabase = await createClient();
+  const { data: baris } = await supabase
+    .from("jd_perubahan")
+    .select("jenis, status")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (!baris) return { pesan: "Perubahan tidak ditemukan.", berhasil: null };
+  if (baris.status === "dibatalkan") {
+    return { pesan: "Perubahan ini sudah dibatalkan sebelumnya.", berhasil: null };
+  }
+  if (baris.jenis !== "sementara") {
+    return {
+      pesan:
+        "Baru perubahan sementara yang bisa dibatalkan di sini. Jadwal tetap, dokter baru, dan resign diurus lewat Data Dokter.",
+      berhasil: null,
+    };
+  }
+
+  const { error } = await supabase
+    .from("jd_perubahan")
+    .update({ status: "dibatalkan", alasan_batal: alasan })
+    .eq("id", id);
+
+  if (error) return { pesan: "Gagal membatalkan. Coba lagi.", berhasil: null };
+
+  segarkan();
+  revalidatePath(`/jadwal/perubahan/${id}`);
+  return { pesan: null, berhasil: "Perubahan dibatalkan." };
 }
