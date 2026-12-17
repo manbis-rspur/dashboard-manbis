@@ -13,13 +13,14 @@ export function TabModul({
   hrefHarian = "/jadwal",
   hrefMingguan = "/jadwal?tab=mingguan",
 }: {
-  aktif: "harian" | "mingguan" | "dokter";
+  aktif: "harian" | "mingguan" | "perubahan" | "dokter";
   hrefHarian?: string;
   hrefMingguan?: string;
 }) {
   const butir = [
     { kunci: "harian", label: "Per Tanggal", href: hrefHarian },
     { kunci: "mingguan", label: "Jadwal Mingguan", href: hrefMingguan },
+    { kunci: "perubahan", label: "Daftar Perubahan", href: "/jadwal/perubahan" },
     { kunci: "dokter", label: "Data Dokter", href: "/jadwal/dokter" },
   ];
 

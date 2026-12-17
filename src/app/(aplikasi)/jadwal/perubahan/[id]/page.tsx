@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { wajibAkses } from "@/lib/akses";
+import { bolehAkses, wajibAkses } from "@/lib/akses";
 import { createClient } from "@/lib/supabase/server";
 import { sebutTanggal, tanggalPendek } from "@/lib/jadwal";
 import {
@@ -10,6 +10,8 @@ import {
   type Perubahan,
 } from "@/lib/teks-perubahan";
 import { TombolKirim } from "./kirim";
+import { FormBatal } from "./form-batal";
+import { Centang } from "../centang";
 
 /**
  * Satu perubahan, berikut teks konfirmasi siap kirim.
@@ -54,6 +56,12 @@ export default async function HalamanPerubahan({
   const { id } = await params;
   const perubahanId = Number(id);
   if (!perubahanId) notFound();
+
+  const [bolehHfis, bolehWeb, bolehUbah] = await Promise.all([
+    bolehAkses("jadwal_hfis"),
+    bolehAkses("jadwal_web"),
+    bolehAkses("jadwal_ubah"),
+  ]);
 
   const supabase = await createClient();
   const { data } = await supabase
@@ -126,8 +134,8 @@ export default async function HalamanPerubahan({
   return (
     <div className="flex max-w-2xl flex-col gap-5">
       <div>
-        <Link href="/jadwal" className="text-sm text-tinta-3 hover:text-tinta">
-          ← Jadwal Dokter
+        <Link href="/jadwal/perubahan" className="text-sm text-tinta-3 hover:text-tinta">
+          ← Daftar Perubahan
         </Link>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight">
           {dibatalkan ? "Perubahan dibatalkan" : "Perubahan tercatat"}
@@ -150,6 +158,37 @@ export default async function HalamanPerubahan({
           Anda pilih sendiri, dan Anda yang menekan kirim.
         </p>
       </section>
+
+      {!dibatalkan && (
+        <section className="flex flex-col gap-2">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-tinta-3">
+            Sudah dikerjakan di mana
+          </h2>
+          <div className="flex flex-wrap gap-4 rounded-xl border border-garis bg-permukaan px-4 py-3 text-sm shadow-lembut">
+            {[
+              ["hfis", "HFIS / Mobile JKN", bolehHfis, true],
+              ["website", "Website", bolehWeb, true],
+              ["video", "Video TV", bolehWeb, p.perlu_video],
+            ].map(([target, label, boleh, tampil]) =>
+              tampil ? (
+                <label
+                  key={target as string}
+                  className="flex items-center gap-2 text-tinta-2"
+                >
+                  <Centang
+                    perubahanId={perubahanId}
+                    target={target as string}
+                    selesai={sudah(target as string)}
+                    boleh={boleh as boolean}
+                    judul={label as string}
+                  />
+                  {label as string}
+                </label>
+              ) : null,
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="flex flex-col gap-2">
         <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-tinta-3">
@@ -176,7 +215,7 @@ export default async function HalamanPerubahan({
         </dl>
       </section>
 
-      <div>
+      <div className="flex flex-wrap gap-2">
         <Link
           href="/jadwal/perubahan/baru"
           className="rounded-lg border border-garis px-4 py-2 text-sm hover:bg-permukaan-2"
@@ -184,6 +223,22 @@ export default async function HalamanPerubahan({
           Catat perubahan lain
         </Link>
       </div>
+
+      {bolehUbah && !dibatalkan && p.jenis === "sementara" && (
+        <FormBatal perubahanId={perubahanId} />
+      )}
+
+      {bolehUbah && !dibatalkan && p.jenis !== "sementara" && (
+        <p className="rounded-xl border border-garis bg-permukaan px-4 py-3 text-sm text-tinta-3 shadow-lembut">
+          Perubahan jenis ini tidak bisa dibatalkan dari sini, karena
+          membatalkannya harus mengembalikan sesi yang sudah terlanjur
+          berubah. Urus lewat{" "}
+          <Link href="/jadwal/dokter" className="underline underline-offset-4">
+            Data Dokter
+          </Link>
+          .
+        </p>
+      )}
     </div>
   );
 }
