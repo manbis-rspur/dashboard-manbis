@@ -26,7 +26,10 @@ const tanggalPanjang = new Intl.DateTimeFormat("id-ID", {
 });
 
 /** Judul tiap kelompok, beserti lambang dan nada warnanya. */
-const KELOMPOK: Record<Kelompok, { judul: string; ikon: NamaIkon; sunyi?: string }> = {
+const KELOMPOK: Record<
+  Kelompok,
+  { judul: string; ikon: NamaIkon; sunyi?: string }
+> = {
   lewat: { judul: "Lewat tenggat", ikon: "peringatan", sunyi: "text-merah" },
   "hari-ini": { judul: "Hari ini", ikon: "waktu" },
   "minggu-ini": { judul: "Tujuh hari ke depan", ikon: "rekap" },
@@ -46,7 +49,10 @@ export default async function HalamanTugas() {
   const supabase = await createClient();
   const { data: orang } = bolehPapan
     ? await supabase
-        .from("pengguna")
+        // pengguna_unit, bukan pengguna: Wadir Yanmed dan staf
+        // pendaftaran punya akun demi Jadwal Dokter, dan tidak
+        // pernah pantas muncul sebagai penerima tugas unit ini.
+        .from("pengguna_unit")
         .select("id, nama, jabatan")
         .eq("aktif", true)
         .order("id")
@@ -71,7 +77,9 @@ export default async function HalamanTugas() {
   // database, dan halamannya akan terasa berat tanpa alasan.
   const { data: berkas } = await supabase
     .from("tugas_lampiran")
-    .select("id, tugas_id, jenis, judul, berkas_nama, berkas_ukuran, tautan, pada")
+    .select(
+      "id, tugas_id, jenis, judul, berkas_nama, berkas_ukuran, tautan, pada",
+    )
     .in("tugas_id", semua.length > 0 ? semua.map((t) => t.id) : [0])
     .order("pada", { ascending: false });
 
@@ -122,7 +130,8 @@ export default async function HalamanTugas() {
           </p>
         </div>
         {bolehPapan && (
-          <Link prefetch={false}
+          <Link
+            prefetch={false}
             href="/tugas/unit"
             className="flex items-center gap-2 rounded-lg border border-garis px-4 py-2.5 text-sm font-medium text-tinta-2 hover:bg-permukaan-2"
           >
@@ -134,44 +143,42 @@ export default async function HalamanTugas() {
 
       <FormTugas hariIni={kini} saya={pengguna.id} anggota={anggota} />
 
-      {terbuka.length === 0 ? (
-        berjalan.length === 0 && (
-        <div className="rounded-xl border border-garis bg-permukaan px-5 py-10 text-center shadow-lembut">
-          <p className="font-medium">Daftar tugas Anda kosong.</p>
-          <p className="mt-1 text-sm text-tinta-3">
-            Tulis satu saja dulu — yang paling mengganjal pikiran pagi ini.
-          </p>
-        </div>
-        )
-      ) : (
-        (Object.keys(KELOMPOK) as Kelompok[]).map((k) =>
-          kelompok[k].length === 0 ? null : (
-            <section key={k} className="flex flex-col gap-3">
-              <h2
-                className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] ${
-                  KELOMPOK[k].sunyi ?? "text-tinta-3"
-                }`}
-              >
-                <Ikon nama={KELOMPOK[k].ikon} ukuran={14} />
-                {KELOMPOK[k].judul}
-                <span className="font-normal normal-case tracking-normal text-tinta-3">
-                  {kelompok[k].length}
-                </span>
-              </h2>
-              <ul className="flex flex-col gap-2">
-                {kelompok[k].map((t) => (
-                  <BarisTugas
-                    key={t.id}
-                    t={t}
-                    hariIni={kini}
-                    lampiran={lampiran.get(t.id) ?? []}
-                  />
-                ))}
-              </ul>
-            </section>
-          ),
-        )
-      )}
+      {terbuka.length === 0
+        ? berjalan.length === 0 && (
+            <div className="rounded-xl border border-garis bg-permukaan px-5 py-10 text-center shadow-lembut">
+              <p className="font-medium">Daftar tugas Anda kosong.</p>
+              <p className="mt-1 text-sm text-tinta-3">
+                Tulis satu saja dulu — yang paling mengganjal pikiran pagi ini.
+              </p>
+            </div>
+          )
+        : (Object.keys(KELOMPOK) as Kelompok[]).map((k) =>
+            kelompok[k].length === 0 ? null : (
+              <section key={k} className="flex flex-col gap-3">
+                <h2
+                  className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] ${
+                    KELOMPOK[k].sunyi ?? "text-tinta-3"
+                  }`}
+                >
+                  <Ikon nama={KELOMPOK[k].ikon} ukuran={14} />
+                  {KELOMPOK[k].judul}
+                  <span className="font-normal normal-case tracking-normal text-tinta-3">
+                    {kelompok[k].length}
+                  </span>
+                </h2>
+                <ul className="flex flex-col gap-2">
+                  {kelompok[k].map((t) => (
+                    <BarisTugas
+                      key={t.id}
+                      t={t}
+                      hariIni={kini}
+                      lampiran={lampiran.get(t.id) ?? []}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ),
+          )}
 
       {berjalan.length > 0 && (
         <section className="flex flex-col gap-3">
@@ -191,12 +198,12 @@ export default async function HalamanTugas() {
             {berjalan
               .filter((t) => !berjalanHariIni.includes(t))
               .map((t) => (
-              <BarisTugas
-                key={t.id}
-                t={t}
-                hariIni={kini}
-                lampiran={lampiran.get(t.id) ?? []}
-              />
+                <BarisTugas
+                  key={t.id}
+                  t={t}
+                  hariIni={kini}
+                  lampiran={lampiran.get(t.id) ?? []}
+                />
               ))}
           </ul>
         </section>

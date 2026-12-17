@@ -19,7 +19,10 @@ export default async function HalamanObrolan() {
     .limit(200);
 
   const { data: anggota } = await supabase
-    .from("pengguna")
+    // pengguna_unit, bukan pengguna: Wadir Yanmed dan staf
+    // pendaftaran punya akun demi Jadwal Dokter, dan tidak
+    // pernah pantas muncul sebagai peserta obrolan unit ini.
+    .from("pengguna_unit")
     .select("id, nama, jabatan, foto_url")
     .order("id");
 

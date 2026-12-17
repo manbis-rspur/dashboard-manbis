@@ -45,7 +45,10 @@ export default async function PapanTugasUnit() {
 
   const [{ data: orang }, { data: tugas }] = await Promise.all([
     supabase
-      .from("pengguna")
+      // pengguna_unit, bukan pengguna: Wadir Yanmed dan staf
+      // pendaftaran punya akun demi Jadwal Dokter, dan tidak
+      // pernah pantas muncul sebagai penerima tugas unit ini.
+      .from("pengguna_unit")
       .select("id, nama, jabatan")
       .eq("aktif", true)
       .order("id"),
@@ -68,7 +71,16 @@ export default async function PapanTugasUnit() {
     .order("pada", { ascending: false })
     .limit(500);
 
-  const lampiran = new Map<number, { id: number; jenis: string; judul: string | null; berkas_nama: string | null; tautan: string | null }[]>();
+  const lampiran = new Map<
+    number,
+    {
+      id: number;
+      jenis: string;
+      judul: string | null;
+      berkas_nama: string | null;
+      tautan: string | null;
+    }[]
+  >();
   for (const l of berkas ?? []) {
     const kumpulan = lampiran.get(l.tugas_id) ?? [];
     kumpulan.push(l);
@@ -80,18 +92,27 @@ export default async function PapanTugasUnit() {
     daftar.filter((t) => MASIH_TERBUKA.includes(t.status)),
   );
   const selesaiHariIni = daftar.filter(
-    (t) => t.status === "Selesai" && (t.selesai_pada ?? "").slice(0, 10) >= kini,
+    (t) =>
+      t.status === "Selesai" && (t.selesai_pada ?? "").slice(0, 10) >= kini,
   );
 
-  const totalLewat = terbuka.filter((t) => kelompokTugas(t, kini) === "lewat").length;
+  const totalLewat = terbuka.filter(
+    (t) => kelompokTugas(t, kini) === "lewat",
+  ).length;
 
   return (
     <div className="flex flex-col gap-7">
       <div>
-        <Link prefetch={false} href="/tugas" className="text-sm text-tinta-3 hover:underline">
+        <Link
+          prefetch={false}
+          href="/tugas"
+          className="text-sm text-tinta-3 hover:underline"
+        >
           ← Kembali ke tugas saya
         </Link>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight">Papan Tugas Unit</h1>
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight">
+          Papan Tugas Unit
+        </h1>
         <p className="mt-1 flex items-center gap-1.5 text-tinta-2">
           <Ikon nama="waktu" ukuran={14} />
           {tanggalPanjang.format(new Date())}
@@ -103,7 +124,9 @@ export default async function PapanTugasUnit() {
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.13em] text-tinta-3">
             Sedang berjalan
           </p>
-          <p className="mt-2 text-2xl font-semibold tabular-nums">{terbuka.length}</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums">
+            {terbuka.length}
+          </p>
         </div>
         <div
           className={`rounded-xl border bg-permukaan p-4 shadow-lembut ${
@@ -134,8 +157,12 @@ export default async function PapanTugasUnit() {
       {anggota.map((a) => {
         const miliknya = terbuka.filter((t) => t.untuk === a.id);
         const peran = semuaBerjalan.filter((t) => t.untuk === a.id);
-        const lewat = miliknya.filter((t) => kelompokTugas(t, kini) === "lewat");
-        const sisanya = miliknya.filter((t) => kelompokTugas(t, kini) !== "lewat");
+        const lewat = miliknya.filter(
+          (t) => kelompokTugas(t, kini) === "lewat",
+        );
+        const sisanya = miliknya.filter(
+          (t) => kelompokTugas(t, kini) !== "lewat",
+        );
         const tuntas = selesaiHariIni.filter((t) => t.untuk === a.id).length;
 
         return (
@@ -146,7 +173,9 @@ export default async function PapanTugasUnit() {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-medium">
                 {a.nama}
-                <span className="ml-2 text-xs font-normal text-tinta-3">{a.jabatan}</span>
+                <span className="ml-2 text-xs font-normal text-tinta-3">
+                  {a.jabatan}
+                </span>
               </h2>
               <p className="text-xs text-tinta-3">
                 {miliknya.length} berjalan
@@ -156,7 +185,9 @@ export default async function PapanTugasUnit() {
                   </span>
                 )}
                 {tuntas > 0 && (
-                  <span className="ml-2 text-hijau">{tuntas} selesai hari ini</span>
+                  <span className="ml-2 text-hijau">
+                    {tuntas} selesai hari ini
+                  </span>
                 )}
               </p>
             </div>
