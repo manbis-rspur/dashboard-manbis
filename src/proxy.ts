@@ -11,6 +11,11 @@ const TERBUKA = [
   // kata sandi penjadwal; dibelokkan ke halaman masuk justru membuat
   // pengingat paginya tidak pernah terkirim.
   "/api",
+  // Jadwal untuk perawat poli. Dijaga token rahasia di alamatnya,
+  // bukan oleh login: yang membukanya sedang berdiri di depan
+  // pasien, dan memintanya masuk lebih dulu berarti jadwal itu
+  // tidak pernah dibuka sama sekali.
+  "/jadwal/lihat",
 ];
 
 /**
