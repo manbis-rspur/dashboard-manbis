@@ -82,9 +82,32 @@ export default async function HalamanDaftarPerubahan({
   if (status !== "semua") kueri = kueri.eq("status", status);
   if (jenis) kueri = kueri.eq("jenis", jenis);
 
-  const [{ data: mentah }, { data: daftarPoli }, { data: sesi }] = await Promise.all([
+  const [
+    { data: mentah },
+    { data: untukRingkasan },
+    { data: daftarPoli },
+    { data: sesi },
+  ] = await Promise.all([
     kueri,
-    supabase.from("jd_poli").select("id, nama").eq("aktif", true).order("urutan"),
+    // Sumber angka ringkasan, sengaja TIDAK ikut disaring.
+    //
+    // Kotak itu menjawab "berapa yang masih harus saya kerjakan",
+    // dan jawaban itu tidak berubah hanya karena layarnya sedang
+    // disaring. Sempat ikut saringan, dan akibatnya: menyaring ke
+    // "Dibatalkan" membuat kotaknya berbunyi "HFIS sudah selaras"
+    // -- lampu hijau palsu untuk orang yang justru sedang mencari
+    // pekerjaannya.
+    supabase
+      .from("jd_perubahan")
+      .select(
+        "mode_tanggal, tanggal_mulai, tanggal_selesai, tanggal_list, perlu_video, jd_checklist(target, selesai)",
+      )
+      .eq("status", "aktif"),
+    supabase
+      .from("jd_poli")
+      .select("id, nama")
+      .eq("aktif", true)
+      .order("urutan"),
     supabase.from("jd_sesi").select("dokter_id, poli_id"),
   ]);
 
@@ -129,23 +152,58 @@ export default async function HalamanDaftarPerubahan({
       (!poli || poliDokter.get(b.dokter_id)?.has(Number(poli))),
   );
 
-  // Yang dihitung di kotak ringkasan hanya perubahan aktif yang
-  // belum lewat. Perubahan bulan lalu yang tak pernah dicentang
-  // memang tertinggal, tetapi memasukkannya ke angka ini membuat
-  // angkanya tak pernah bisa nol -- dan angka yang tak pernah nol
-  // berhenti dibaca orang dalam seminggu.
-  const perluDikerjakan = semua.filter(
-    (b) => b.status === "aktif" && b.fase !== "selesai",
-  );
-  const sisaHfis = perluDikerjakan.filter((b) => !b.hfis).length;
-  const sisaWeb = perluDikerjakan.filter((b) => !b.website).length;
-  const sisaVideo = perluDikerjakan.filter((b) => b.perlu_video && !b.video).length;
+  // Yang dihitung hanya perubahan aktif yang belum lewat.
+  // Perubahan bulan lalu yang tak pernah dicentang memang
+  // tertinggal, tetapi memasukkannya ke angka ini membuat angkanya
+  // tak pernah bisa nol -- dan angka yang tak pernah nol berhenti
+  // dibaca orang dalam seminggu.
+  type BarisRingkas = {
+    mode_tanggal: string;
+    tanggal_mulai: string | null;
+    tanggal_selesai: string | null;
+    tanggal_list: string[] | null;
+    perlu_video: boolean;
+    jd_checklist: { target: string; selesai: boolean }[];
+  };
+
+  const perluDikerjakan = ((untukRingkasan ?? []) as unknown as BarisRingkas[])
+    .filter(
+      (b) =>
+        fasePerubahan(
+          {
+            jenis: "sementara",
+            aksi: null,
+            mode_tanggal: b.mode_tanggal as Perubahan["mode_tanggal"],
+            tanggal_mulai: b.tanggal_mulai,
+            tanggal_selesai: b.tanggal_selesai,
+            tanggal_list: b.tanggal_list,
+            jam_mulai_baru: null,
+            jam_selesai_baru: null,
+            pengganti_nama: null,
+            hari_baru: null,
+          },
+          kini,
+        ) !== "selesai",
+    )
+    .map((b) => ({
+      perlu_video: b.perlu_video,
+      sudah: (t: string) =>
+        b.jd_checklist.find((c) => c.target === t)?.selesai ?? false,
+    }));
+
+  const sisaHfis = perluDikerjakan.filter((b) => !b.sudah("hfis")).length;
+  const sisaWeb = perluDikerjakan.filter((b) => !b.sudah("website")).length;
+  const sisaVideo = perluDikerjakan.filter(
+    (b) => b.perlu_video && !b.sudah("video"),
+  ).length;
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Daftar Perubahan</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Daftar Perubahan
+          </h1>
           <p className="mt-1 text-tinta-2">
             Semua perubahan jadwal yang pernah dicatat, beserta kemajuannya.
           </p>
@@ -205,7 +263,9 @@ export default async function HalamanDaftarPerubahan({
           <table className="w-full min-w-[46rem] text-sm">
             <thead>
               <tr className="border-b border-garis text-left text-xs uppercase tracking-[0.1em] text-tinta-3">
-                <th className="px-4 py-2.5 font-semibold">Dokter &amp; perubahan</th>
+                <th className="px-4 py-2.5 font-semibold">
+                  Dokter &amp; perubahan
+                </th>
                 <th className="px-3 py-2.5 font-semibold">Jenis</th>
                 <th className="px-3 py-2.5 font-semibold">Keadaan</th>
                 <th className="px-3 py-2.5 text-center font-semibold">HFIS</th>
@@ -281,7 +341,10 @@ export default async function HalamanDaftarPerubahan({
                           judul="Sudah masuk video TV"
                         />
                       ) : (
-                        <span className="text-tinta-3" title="Tidak perlu masuk video TV">
+                        <span
+                          className="text-tinta-3"
+                          title="Tidak perlu masuk video TV"
+                        >
                           –
                         </span>
                       )}
@@ -289,7 +352,9 @@ export default async function HalamanDaftarPerubahan({
                     <td className="px-3 py-2.5 text-tinta-3">
                       {tanggalPendek(b.created_at.slice(0, 10))}
                       {b.sumber_info && (
-                        <span className="block text-xs">dari {b.sumber_info}</span>
+                        <span className="block text-xs">
+                          dari {b.sumber_info}
+                        </span>
                       )}
                     </td>
                   </tr>
