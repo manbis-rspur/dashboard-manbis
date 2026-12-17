@@ -62,6 +62,17 @@ export async function punyaIzin(modul: string): Promise<boolean> {
  * Ini hanya mengatur APA YANG TAMPAK. Yang menjaga datanya tetap
  * RLS di database, dan tidak bergantung pada fungsi ini.
  */
+/**
+ * Benar bila orang ini hanya mengurus Jadwal Dokter -- Wadir Yanmed
+ * dan staf pendaftaran, yang bukan anggota Manbis.
+ *
+ * Aturan yang sama juga hidup sebagai fungsi cuma_jadwal() di
+ * migrasi 60, sebab RLS hanya mengerti SQL. Dua salinan satu aturan
+ * memang rawan menyimpang, dan itu disengaja ditanggung: yang di
+ * sini mengatur menu tanpa bergantung pada migrasi sudah dijalankan
+ * atau belum, sedangkan yang di SQL mengunci datanya. Kalau yang
+ * ini diubah, ubah pula yang di sana.
+ */
 export async function cumaJadwal(): Promise<boolean> {
   const pengguna = await getPenggunaAktif();
   if (!pengguna) return false;
