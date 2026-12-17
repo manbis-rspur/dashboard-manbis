@@ -86,3 +86,60 @@ function terjemahkan(status: number, keterangan: string): string {
 
   return `Telegram menolak (kode ${status})${keterangan ? `: ${keterangan}` : ""}.`;
 }
+
+/**
+ * Mengirim berkas lewat bot Telegram.
+ *
+ * Dipakai cadangan mingguan jadwal. Sengaja berkas, bukan tautan:
+ * tautan ke penyimpanan Supabase tidak menolong sama sekali kalau
+ * yang hilang justru proyek Supabase-nya. Berkas yang sudah ada di
+ * ponsel orang bertahan sendiri.
+ */
+export async function kirimDokumenTelegram(
+  chatId: string,
+  namaBerkas: string,
+  isi: Uint8Array,
+  keterangan: string,
+): Promise<HasilKirim> {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  if (!token) {
+    return {
+      ok: false,
+      pesan:
+        "Token bot Telegram belum dipasang. Isi TELEGRAM_BOT_TOKEN di pengaturan Vercel, lalu naikkan ulang aplikasinya.",
+    };
+  }
+
+  const bentuk = new FormData();
+  bentuk.append("chat_id", chatId);
+  bentuk.append("caption", keterangan);
+  bentuk.append("parse_mode", "HTML");
+  bentuk.append(
+    "document",
+    new Blob([isi as unknown as BlobPart], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    }),
+    namaBerkas,
+  );
+
+  try {
+    const jawaban = await fetch(`${ALAMAT}/bot${token}/sendDocument`, {
+      method: "POST",
+      body: bentuk,
+    });
+    if (jawaban.ok) return { ok: true };
+
+    const isiJawaban = (await jawaban.json().catch(() => null)) as
+      | { description?: string }
+      | null;
+    return {
+      ok: false,
+      pesan: terjemahkan(jawaban.status, isiJawaban?.description ?? ""),
+    };
+  } catch (galat) {
+    return {
+      ok: false,
+      pesan: galat instanceof Error ? galat.message : String(galat),
+    };
+  }
+}
