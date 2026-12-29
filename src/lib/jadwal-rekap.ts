@@ -15,6 +15,7 @@ export type HasilRekap = {
   rekap: Rekap;
   arsip: Baris[] | null;
   arsipBaru: boolean;
+  arsipGagal: string | null;
   sudahLewat: boolean;
 };
 
@@ -36,27 +37,35 @@ async function pastikanArsip(
   supabase: SupabaseClient,
   bulan: string,
   akhirBulan: string,
-): Promise<{ isi: Baris[] | null; baru: boolean }> {
+): Promise<{ isi: Baris[] | null; baru: boolean; galat: string | null }> {
   const { data: ada } = await supabase
     .from("jd_arsip_bulanan")
     .select("snapshot")
     .eq("bulan", `${bulan}-01`)
     .maybeSingle();
 
-  if (ada) return { isi: ada.snapshot as Baris[], baru: false };
+  if (ada) return { isi: ada.snapshot as Baris[], baru: false, galat: null };
 
   const isi = await sesiBerlaku(supabase, akhirBulan);
 
-  // Bentrok dibiarkan lewat: kalau dua orang membuka rekap bulan
-  // yang sama pada saat bersamaan, salah satunya kalah di kunci
-  // unik. Yang kalah tetap menampilkan isi yang baru saja ia
-  // susun, dan isinya sama persis -- keduanya memotret tanggal
-  // yang sama dari data yang sama.
   const { error } = await supabase
     .from("jd_arsip_bulanan")
     .insert({ bulan: `${bulan}-01`, snapshot: isi });
 
-  return { isi, baru: !error };
+  if (!error) return { isi, baru: true, galat: null };
+
+  // Bentrok kunci unik dibiarkan lewat tanpa keluhan: kalau dua
+  // orang membuka rekap bulan yang sama pada saat bersamaan,
+  // salah satunya kalah. Yang kalah tetap menampilkan isi yang
+  // baru saja ia susun, dan isinya sama persis -- keduanya
+  // memotret tanggal yang sama dari data yang sama.
+  if (error.code === "23505") return { isi, baru: false, galat: null };
+
+  // Kegagalan lain HARUS kelihatan. Tanpa ini halamannya
+  // menampilkan lampiran yang tampak beres padahal tidak pernah
+  // tersimpan, dan ketahuannya baru berbulan-bulan kemudian saat
+  // ada yang mencari arsipnya dan tidak menemukan apa-apa.
+  return { isi, baru: false, galat: error.message };
 }
 
 export async function ambilRekap(
@@ -105,11 +114,11 @@ export async function ambilRekap(
 
   // Bulan yang masih berjalan tidak diarsipkan. Memotret jadwal
   // yang masih bisa berubah akan mengunci angka yang belum selesai.
-  const { isi, baru } = sudahLewat
+  const { isi, baru, galat } = sudahLewat
     ? await pastikanArsip(supabase, bulan, selesai)
-    : { isi: null, baru: false };
+    : { isi: null, baru: false, galat: null };
 
-  return { rekap, arsip: isi, arsipBaru: baru, sudahLewat };
+  return { rekap, arsip: isi, arsipBaru: baru, arsipGagal: galat, sudahLewat };
 }
 
 /** Daftar bulan yang punya isi, terbaru dulu, untuk pemilih bulan. */

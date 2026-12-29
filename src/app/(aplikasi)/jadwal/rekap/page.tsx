@@ -93,7 +93,11 @@ export default async function HalamanRekap({
       ? diminta
       : (daftar[0] ?? kini.slice(0, 7));
 
-  const { rekap, arsip, sudahLewat } = await ambilRekap(supabase, bulan, kini);
+  const { rekap, arsip, arsipGagal, sudahLewat } = await ambilRekap(
+    supabase,
+    bulan,
+    kini,
+  );
   const [thn, bln] = bulan.split("-").map(Number);
   const sebutBulan = `${BULAN[bln - 1]} ${thn}`;
 
@@ -215,6 +219,13 @@ export default async function HalamanRekap({
         <h2 className="text-sm font-semibold">
           Lampiran: jadwal tetap akhir {sebutBulan}
         </h2>
+        {arsipGagal && (
+          <p className="mt-2 rounded-lg border border-merah/30 bg-merah/5 p-3 text-sm text-merah">
+            Lampiran ini <strong>gagal disimpan</strong> sebagai arsip, jadi yang
+            tampil di bawah dihitung ulang tiap kali halaman dibuka dan bisa
+            berubah. Sampaikan pesan ini ke Manajemen Bisnis: {arsipGagal}
+          </p>
+        )}
         {!sudahLewat ? (
           <p className="mt-2 text-sm text-tinta-3">
             Bulan ini belum selesai. Lampirannya dibuat sekali bulan berakhir,
