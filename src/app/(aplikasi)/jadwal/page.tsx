@@ -1,47 +1,31 @@
+import Link from "next/link";
 import { wajibAkses } from "@/lib/akses";
 import { createClient } from "@/lib/supabase/server";
 import { hariIni } from "@/lib/tugas";
+import {
+  type BarisJadwal,
+  jam,
+  perPoli,
+  sebutTanggal,
+  tanggalMasukAkal,
+} from "@/lib/jadwal";
+import { KendaliJadwal } from "./kendali";
+import { JadwalMingguan } from "./mingguan";
 
 /**
- * Jadwal dokter hari ini.
+ * Halaman utama modul Jadwal Dokter.
  *
- * Ini bentuk paling awal halaman Jadwal per Tanggal. Penjelajahan
- * tanggal, tab mingguan, saringan poli, dan pencarian nama menyusul
- * di tahapnya sendiri; yang ada sekarang sudah memakai perhitungan
- * yang sama persis -- jd_jadwal_pada -- jadi yang ditambahkan nanti
- * adalah caranya memilih tanggal, bukan caranya menghitung.
+ * Dua tab: jadwal nyata per tanggal, dan jadwal tetap mingguan.
+ * Keduanya memakai saringan poli dan pencarian nama yang sama,
+ * karena orang yang sedang mencari satu dokter biasanya ingin
+ * melihatnya dari dua sisi itu bergantian.
+ *
+ * Perhitungan jadwal per tanggal seluruhnya di database, lewat
+ * jd_jadwal_pada. Halaman ini tidak pernah menyimpulkan sendiri
+ * siapa yang tutup -- kalau aturannya berubah, yang perlu diperbaiki
+ * cuma satu tempat, dan halaman publik untuk perawat poli ikut benar
+ * dengan sendirinya.
  */
-
-type Baris = {
-  poli: string;
-  poli_urutan: number;
-  dokter: string;
-  jam_mulai: string;
-  jam_selesai: string;
-  jenis: string;
-  operasi: boolean;
-  status_sesi: string;
-  pengganti: string | null;
-  keterangan: string | null;
-  dokter_baru: boolean;
-};
-
-const HARI = [
-  "Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu",
-];
-const BULAN = [
-  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
-];
-
-/** "Rabu, 16 Desember 2026" dari "2026-12-16". */
-function sebutTanggal(iso: string) {
-  const [t, b, h] = iso.split("-").map(Number);
-  const d = new Date(Date.UTC(t, b - 1, h));
-  return `${HARI[d.getUTCDay()]}, ${h} ${BULAN[b - 1]} ${t}`;
-}
-
-const jam = (j: string) => j.slice(0, 5).replace(":", ".");
 
 function Penanda({ warna, anak }: { warna: string; anak: string }) {
   return (
@@ -53,51 +37,146 @@ function Penanda({ warna, anak }: { warna: string; anak: string }) {
   );
 }
 
-export default async function HalamanJadwal() {
+function Tab({
+  aktif,
+  href,
+  anak,
+}: {
+  aktif: boolean;
+  href: string;
+  anak: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
+        aktif
+          ? "bg-hijau-muda text-hijau"
+          : "text-tinta-3 hover:bg-permukaan-2 hover:text-tinta"
+      }`}
+    >
+      {anak}
+    </Link>
+  );
+}
+
+export default async function HalamanJadwal({
+  searchParams,
+}: PageProps<"/jadwal">) {
   await wajibAkses("jadwal");
 
-  const tanggal = hariIni();
+  const q = await searchParams;
+  const kini = hariIni();
+
+  // Tanggal dari alamat halaman diperiksa dulu. Alamat bisa
+  // disunting siapa saja, dan "?tgl=kemarin" tidak pantas berakhir
+  // sebagai halaman galat.
+  const mentah = typeof q.tgl === "string" ? q.tgl : undefined;
+  const tgl = tanggalMasukAkal(mentah) ? mentah : kini;
+  const poli = typeof q.poli === "string" ? q.poli : "";
+  const cari = typeof q.cari === "string" ? q.cari.trim() : "";
+  const mingguan = q.tab === "mingguan";
+
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("jd_jadwal_pada", {
-    p_tgl: tanggal,
-  });
 
-  const baris = (data ?? []) as Baris[];
+  const { data: dataPoli } = await supabase
+    .from("jd_poli")
+    .select("id, nama")
+    .eq("aktif", true)
+    .order("urutan")
+    .order("nama");
 
-  // Dikelompokkan per poli, urut seperti yang ditetapkan poli-nya
-  // sendiri. Urutannya sudah benar dari database, jadi cukup
-  // dipotong saat namanya berganti.
-  const kelompok: { poli: string; isi: Baris[] }[] = [];
-  for (const b of baris) {
-    const akhir = kelompok[kelompok.length - 1];
-    if (akhir && akhir.poli === b.poli) akhir.isi.push(b);
-    else kelompok.push({ poli: b.poli, isi: [b] });
-  }
+  const daftarPoli = (dataPoli ?? []) as { id: number; nama: string }[];
 
-  const tutup = baris.filter((b) => b.status_sesi === "tutup").length;
+  // Alamat tab menjaga saringan yang sedang dipakai, supaya
+  // berpindah tab tidak diam-diam membuang pilihan orang.
+  const bawa = new URLSearchParams();
+  if (tgl !== kini) bawa.set("tgl", tgl);
+  if (poli) bawa.set("poli", poli);
+  if (cari) bawa.set("cari", cari);
+  const sisa = bawa.toString();
+  const hrefHarian = sisa ? `/jadwal?${sisa}` : "/jadwal";
+  const hrefMingguan = `/jadwal?${sisa ? sisa + "&" : ""}tab=mingguan`;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Jadwal Dokter</h1>
         <p className="mt-1 text-tinta-2">
-          {sebutTanggal(tanggal)} · {baris.length} sesi di {kelompok.length}{" "}
-          poli
-          {tutup > 0 && ` · ${tutup} tutup`}
+          {mingguan
+            ? "Jadwal tetap Senin sampai Minggu."
+            : sebutTanggal(tgl)}
         </p>
       </div>
 
-      {error && (
-        <p className="rounded-xl border border-garis bg-permukaan p-4 text-sm text-oker">
-          Jadwal tidak bisa dibaca: {error.message}
-        </p>
-      )}
+      <div className="flex gap-1 border-b border-garis pb-3">
+        <Tab aktif={!mingguan} href={hrefHarian} anak="Per Tanggal" />
+        <Tab aktif={mingguan} href={hrefMingguan} anak="Jadwal Mingguan" />
+      </div>
 
-      {!error && baris.length === 0 && (
-        <p className="rounded-xl border border-garis bg-permukaan p-4 text-sm text-tinta-3">
-          Tidak ada sesi praktik pada hari ini.
-        </p>
+      <KendaliJadwal
+        tgl={tgl}
+        poli={poli}
+        cari={cari}
+        hariIni={kini}
+        daftarPoli={daftarPoli}
+      />
+
+      {mingguan ? (
+        <JadwalMingguan tgl={tgl} poli={poli} cari={cari} />
+      ) : (
+        <JadwalHarian tgl={tgl} poli={poli} cari={cari} />
       )}
+    </div>
+  );
+}
+
+async function JadwalHarian({
+  tgl,
+  poli,
+  cari,
+}: {
+  tgl: string;
+  poli: string;
+  cari: string;
+}) {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("jd_jadwal_pada", { p_tgl: tgl });
+
+  if (error) {
+    return (
+      <p className="rounded-xl border border-garis bg-permukaan p-4 text-sm text-oker">
+        Jadwal tidak bisa dibaca: {error.message}
+      </p>
+    );
+  }
+
+  const cariKecil = cari.toLowerCase();
+  const baris = ((data ?? []) as BarisJadwal[]).filter(
+    (b) =>
+      (!poli || String(b.poli_id) === poli) &&
+      (!cariKecil || b.dokter.toLowerCase().includes(cariKecil)),
+  );
+
+  const kelompok = perPoli(baris);
+  const tutup = baris.filter((b) => b.status_sesi === "tutup").length;
+
+  if (baris.length === 0) {
+    return (
+      <p className="rounded-xl border border-garis bg-permukaan p-4 text-sm text-tinta-3">
+        {poli || cari
+          ? "Tidak ada sesi yang cocok dengan saringan ini."
+          : "Tidak ada sesi praktik pada hari ini."}
+      </p>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-5">
+      <p className="text-sm text-tinta-3">
+        {baris.length} sesi di {kelompok.length} poli
+        {tutup > 0 && ` · ${tutup} tutup`}
+      </p>
 
       {kelompok.map((k) => (
         <section key={k.poli} className="flex flex-col gap-2">
@@ -107,7 +186,7 @@ export default async function HalamanJadwal() {
           <div className="overflow-hidden rounded-xl border border-garis bg-permukaan shadow-lembut">
             {k.isi.map((b, i) => (
               <div
-                key={`${b.dokter}-${b.jam_mulai}-${i}`}
+                key={b.sesi_id}
                 className={`flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 ${
                   i > 0 ? "border-t border-garis" : ""
                 }`}
@@ -134,8 +213,8 @@ export default async function HalamanJadwal() {
                 )}
                 {b.status_sesi === "pengganti" && b.pengganti && (
                   <Penanda
-                    warna="bg-hijau-muda text-hijau"
-                    anak={`Digantikan ${b.pengganti}`}
+                    warna="bg-biru-muda text-biru"
+                    anak={`Pengganti: ${b.pengganti}`}
                   />
                 )}
                 {b.jenis === "eksekutif" && (
