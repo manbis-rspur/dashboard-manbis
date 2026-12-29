@@ -26,7 +26,13 @@ export type Perubahan = {
   jam_mulai_baru: string | null;
   jam_selesai_baru: string | null;
   pengganti_nama: string | null;
-  /** Untuk jenis tetap: hari ISO (1-7) sesi barunya. */
+  /**
+   * Untuk jenis tetap dan dokter baru: hari ISO (1-7) sesi barunya.
+   *
+   * Tidak tersimpan di jd_perubahan -- harinya adalah baris-baris
+   * jd_sesi. Dibaca kembali dengan bacaHariBaru() di jadwal-hari.ts.
+   * Dibiarkan null kalau yang dipanggil hanya fasePerubahan().
+   */
   hari_baru: number[] | null;
 };
 
