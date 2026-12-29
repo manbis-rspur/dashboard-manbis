@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { bolehAkses, wajibAkses } from "@/lib/akses";
 import { createClient } from "@/lib/supabase/server";
+import { bacaHariBaru, kunciHariBaru } from "@/lib/jadwal-hari";
 import { sebutTanggal, tanggalPendek } from "@/lib/jadwal";
 import {
   ringkasanPerubahan,
@@ -100,6 +101,11 @@ export default async function HalamanPerubahan({
   const sudah = (t: string) =>
     (centang ?? []).some((c) => c.target === t && c.selesai);
 
+  // Hari praktik barunya tersimpan sebagai baris-baris jd_sesi,
+  // bukan di jd_perubahan -- dibaca kembali supaya teks WhatsApp
+  // untuk perubahan tetap menyebut harinya, bukan jamnya saja.
+  const petaHari = await bacaHariBaru(supabase, [p]);
+
   const bentuk: Perubahan = {
     jenis: p.jenis as Perubahan["jenis"],
     aksi: p.aksi as Perubahan["aksi"],
@@ -110,7 +116,7 @@ export default async function HalamanPerubahan({
     jam_mulai_baru: p.jam_mulai_baru,
     jam_selesai_baru: p.jam_selesai_baru,
     pengganti_nama: p.pengganti?.nama ?? null,
-    hari_baru: null,
+    hari_baru: petaHari.get(kunciHariBaru(p)) ?? null,
   };
 
   const dibatalkan = p.status === "dibatalkan";

@@ -41,14 +41,13 @@ export async function punyaIzin(modul: string): Promise<boolean> {
   return data === true;
 }
 
-
 /**
- * Benar bila orang ini hanya mengurus Jadwal Dokter.
+ * Benar bila orang ini hanya mengurus Jadwal Dokter -- Wadir Yanmed
+ * dan staf pendaftaran, yang bukan anggota Manbis.
  *
- * Staf pendaftaran dan Wadir Pelayanan Medis masuk ke dashboard ini
- * untuk satu hal saja. Menyodorkan Beranda, Tugas, Penomoran,
- * Obrolan, dan Rekap unit kepada mereka bukan cuma berantakan --
- * itu isi pekerjaan unit lain.
+ * Mereka masuk ke dashboard ini untuk satu hal saja. Menyodorkan
+ * Beranda, Tugas, Penomoran, Obrolan, dan Rekap unit kepada mereka
+ * bukan cuma berantakan -- itu isi pekerjaan unit lain.
  *
  * Diputuskan dari apa yang TIDAK dipunyai: punya izin 'jadwal', dan
  * tidak punya satu pun izin di luar keluarga jadwal. Cara ini
@@ -59,19 +58,13 @@ export async function punyaIzin(modul: string): Promise<boolean> {
  * harus diberi tanda itu dulu, dan yang terlewat akan kehilangan
  * seluruh menunya.
  *
- * Ini hanya mengatur APA YANG TAMPAK. Yang menjaga datanya tetap
- * RLS di database, dan tidak bergantung pada fungsi ini.
- */
-/**
- * Benar bila orang ini hanya mengurus Jadwal Dokter -- Wadir Yanmed
- * dan staf pendaftaran, yang bukan anggota Manbis.
- *
- * Aturan yang sama juga hidup sebagai fungsi cuma_jadwal() di
- * migrasi 60, sebab RLS hanya mengerti SQL. Dua salinan satu aturan
- * memang rawan menyimpang, dan itu disengaja ditanggung: yang di
- * sini mengatur menu tanpa bergantung pada migrasi sudah dijalankan
- * atau belum, sedangkan yang di SQL mengunci datanya. Kalau yang
- * ini diubah, ubah pula yang di sana.
+ * Ini hanya mengatur APA YANG TAMPAK. Yang menjaga datanya adalah
+ * RLS, lewat fungsi kembarannya cuma_jadwal() di migrasi 60 --
+ * sebab RLS hanya mengerti SQL. Dua salinan satu aturan memang
+ * rawan menyimpang, dan itu sengaja ditanggung: yang di sini
+ * mengatur menu tanpa bergantung pada migrasi sudah dijalankan atau
+ * belum, sedangkan yang di SQL mengunci datanya. Kalau yang ini
+ * diubah, ubah pula yang di sana.
  */
 export async function cumaJadwal(): Promise<boolean> {
   const pengguna = await getPenggunaAktif();

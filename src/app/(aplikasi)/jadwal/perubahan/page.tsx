@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { bolehAkses, wajibAkses } from "@/lib/akses";
 import { createClient } from "@/lib/supabase/server";
+import { bacaHariBaru, kunciHariBaru } from "@/lib/jadwal-hari";
 import { hariIni } from "@/lib/tugas";
 import { tanggalPendek } from "@/lib/jadwal";
 import {
@@ -120,7 +121,13 @@ export default async function HalamanDaftarPerubahan({
     poliDokter.set(s.dokter_id, kumpulan);
   }
 
-  const semua = ((mentah ?? []) as unknown as BarisMentah[]).map((b) => {
+  const daftarMentah = (mentah ?? []) as unknown as BarisMentah[];
+
+  // Satu permintaan untuk seluruh halaman, bukan satu per baris:
+  // daftar ini memuat 50 perubahan sekaligus.
+  const petaHari = await bacaHariBaru(supabase, daftarMentah);
+
+  const semua = daftarMentah.map((b) => {
     const bentuk: Perubahan = {
       jenis: b.jenis as Perubahan["jenis"],
       aksi: b.aksi as Perubahan["aksi"],
@@ -131,7 +138,7 @@ export default async function HalamanDaftarPerubahan({
       jam_mulai_baru: b.jam_mulai_baru,
       jam_selesai_baru: b.jam_selesai_baru,
       pengganti_nama: b.pengganti?.nama ?? null,
-      hari_baru: null,
+      hari_baru: petaHari.get(kunciHariBaru(b)) ?? null,
     };
     const centang = (t: string) =>
       b.jd_checklist.find((c) => c.target === t)?.selesai ?? false;
@@ -180,6 +187,9 @@ export default async function HalamanDaftarPerubahan({
             jam_mulai_baru: null,
             jam_selesai_baru: null,
             pengganti_nama: null,
+            // Yang dipakai di sini cuma fasePerubahan, yang hanya
+            // membaca tanggalnya. Sisanya sengaja kosong, bukan
+            // terlupa.
             hari_baru: null,
           },
           kini,

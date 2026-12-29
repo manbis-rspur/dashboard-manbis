@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { HARI_ISO, jam, ringkasHari, tanggalPendek } from "@/lib/jadwal";
+import { bacaHariBaru, kunciHariBaru } from "@/lib/jadwal-hari";
 import {
   fasePerubahan,
   ringkasanPerubahan,
@@ -32,6 +33,7 @@ type SesiMentah = {
 
 type PerubahanMentah = {
   jenis: string;
+  dokter_id: number;
   aksi: string | null;
   mode_tanggal: string;
   tanggal_mulai: string | null;
@@ -108,13 +110,18 @@ export async function lembarJadwal(
   const { data: ubah } = await supabase
     .from("jd_perubahan")
     .select(
-      "jenis, aksi, mode_tanggal, tanggal_mulai, tanggal_selesai, tanggal_list, jam_mulai_baru, jam_selesai_baru, sumber_info, sumber_tanggal, perlu_video, created_at, dokter:jd_dokter!jd_perubahan_dokter_id_fkey(nama), pengganti:jd_dokter!jd_perubahan_pengganti_dokter_id_fkey(nama), jd_checklist(target, selesai)",
+      "jenis, dokter_id, aksi, mode_tanggal, tanggal_mulai, tanggal_selesai, tanggal_list, jam_mulai_baru, jam_selesai_baru, sumber_info, sumber_tanggal, perlu_video, created_at, dokter:jd_dokter!jd_perubahan_dokter_id_fkey(nama), pengganti:jd_dokter!jd_perubahan_pengganti_dokter_id_fkey(nama), jd_checklist(target, selesai)",
     )
     .eq("status", "aktif")
     .order("created_at", { ascending: false })
     .order("id", { ascending: false });
 
-  const perubahan = ((ubah ?? []) as unknown as PerubahanMentah[])
+  const daftarUbah = (ubah ?? []) as unknown as PerubahanMentah[];
+
+  // Hari praktik baru dibaca sekali untuk seluruh lembar.
+  const petaHari = await bacaHariBaru(supabase, daftarUbah);
+
+  const perubahan = daftarUbah
     .map((p) => {
       const bentuk: Perubahan = {
         jenis: p.jenis as Perubahan["jenis"],
@@ -126,7 +133,7 @@ export async function lembarJadwal(
         jam_mulai_baru: p.jam_mulai_baru,
         jam_selesai_baru: p.jam_selesai_baru,
         pengganti_nama: p.pengganti?.nama ?? null,
-        hari_baru: null,
+        hari_baru: petaHari.get(kunciHariBaru(p)) ?? null,
       };
       const centang = (t: string) =>
         p.jd_checklist.find((c) => c.target === t)?.selesai ? "sudah" : "belum";

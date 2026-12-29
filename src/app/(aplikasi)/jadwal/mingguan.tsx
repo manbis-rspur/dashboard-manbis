@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import { HARI_ISO, jam } from "@/lib/jadwal";
+import { HARI_ISO, jam, perPoli } from "@/lib/jadwal";
 
 /**
  * Jadwal tetap Senin--Minggu, bentuk yang selama ini dipakai di Excel.
@@ -118,12 +118,9 @@ export async function JadwalMingguan({
     );
   }
 
-  const kelompok: { poli: string; isi: Baris[] }[] = [];
-  for (const b of baris) {
-    const akhir = kelompok[kelompok.length - 1];
-    if (akhir && akhir.poli === b.poli) akhir.isi.push(b);
-    else kelompok.push({ poli: b.poli, isi: [b] });
-  }
+  // baris sudah diurutkan per poli di atas, jadi perPoli() cukup
+  // memotongnya tiap kali nama polinya berganti.
+  const kelompok = perPoli(baris);
 
   return (
     <div className="flex flex-col gap-6">
