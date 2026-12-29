@@ -53,7 +53,23 @@ export async function GET(permintaan: Request) {
   // pantas datang pada hari orang tidak bekerja, tetapi cadangan
   // tidak peduli hari apa -- dan Senin yang kebetulan tanggal
   // merah tidak boleh melewatkan cadangan satu minggu penuh.
-  const cadangan = await cadanganMingguan(db, kini);
+  //
+  // Dibungkus penangkap galat, dan itu bukan kehati-hatian
+  // berlebihan: cadangan adalah tamu di rute ini. Kalau
+  // penyusunan Excel-nya gagal, yang batal harus cadangannya
+  // saja -- bukan pengingat tugas yang sudah diandalkan orang
+  // tiap pagi. Hari Senin justru hari pengingat paling
+  // dibutuhkan, dan itu hari yang sama dengan cadangan berjalan.
+  let cadangan;
+  try {
+    cadangan = await cadanganMingguan(db, kini);
+  } catch (galat) {
+    cadangan = {
+      dikirim: 0,
+      gagal: [galat instanceof Error ? galat.message : String(galat)],
+      dilewati: null,
+    };
+  }
 
   // Sabtu, Minggu, dan tanggal merah dilewati. Pengingat yang datang
   // pada hari orang tidak bekerja cepat dianggap gangguan — dan yang
