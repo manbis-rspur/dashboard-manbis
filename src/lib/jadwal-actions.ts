@@ -680,3 +680,28 @@ export async function batalkanPerubahan(_s: Hasil, formData: FormData): Promise<
   revalidatePath(`/jadwal/perubahan/${id}`);
   return { pesan: null, berhasil: "Perubahan dibatalkan." };
 }
+
+/* ------------------------------------------------------------------ */
+/*  Token halaman publik                                               */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Mengganti token tautan jadwal publik.
+ *
+ * Dipakai kalau tautannya terlanjur tersebar ke luar. Tautan lama
+ * mati seketika -- itu memang maksudnya, dan perawat poli harus
+ * diberi tautan barunya. Karena itu tombolnya diberi peringatan,
+ * bukan disembunyikan: orang yang menekannya harus tahu bahwa
+ * tautan di semua grup WhatsApp ikut mati detik itu juga.
+ */
+export async function gantiTokenPublik(): Promise<{ pesan: string | null }> {
+  const galat = await pastikanBolehUbah();
+  if (galat) return { pesan: galat };
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("jd_token_ganti");
+  if (error) return { pesan: "Gagal mengganti token. Coba lagi." };
+
+  revalidatePath("/jadwal");
+  return { pesan: null };
+}
