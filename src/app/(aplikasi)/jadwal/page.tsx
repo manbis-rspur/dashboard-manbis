@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { wajibAkses } from "@/lib/akses";
 import { createClient } from "@/lib/supabase/server";
 import { hariIni } from "@/lib/tugas";
@@ -10,6 +9,7 @@ import {
   tanggalMasukAkal,
 } from "@/lib/jadwal";
 import { KendaliJadwal } from "./kendali";
+import { TabModul } from "./tab-modul";
 import { JadwalMingguan } from "./mingguan";
 
 /**
@@ -34,29 +34,6 @@ function Penanda({ warna, anak }: { warna: string; anak: string }) {
     >
       {anak}
     </span>
-  );
-}
-
-function Tab({
-  aktif,
-  href,
-  anak,
-}: {
-  aktif: boolean;
-  href: string;
-  anak: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
-        aktif
-          ? "bg-hijau-muda text-hijau"
-          : "text-tinta-3 hover:bg-permukaan-2 hover:text-tinta"
-      }`}
-    >
-      {anak}
-    </Link>
   );
 }
 
@@ -109,10 +86,11 @@ export default async function HalamanJadwal({
         </p>
       </div>
 
-      <div className="flex gap-1 border-b border-garis pb-3">
-        <Tab aktif={!mingguan} href={hrefHarian} anak="Per Tanggal" />
-        <Tab aktif={mingguan} href={hrefMingguan} anak="Jadwal Mingguan" />
-      </div>
+      <TabModul
+        aktif={mingguan ? "mingguan" : "harian"}
+        hrefHarian={hrefHarian}
+        hrefMingguan={hrefMingguan}
+      />
 
       <KendaliJadwal
         tgl={tgl}
