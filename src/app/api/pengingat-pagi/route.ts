@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { hariKerja } from "@/lib/libur";
 import { susunPengingat } from "@/lib/pengingat";
 import { kirimTelegram } from "@/lib/telegram";
+import { cadanganMingguan } from "@/lib/jadwal-cadangan";
 import { MASIH_TERBUKA, geser, hariIni as hitungHariIni, type Tugas } from "@/lib/tugas";
 
 /**
@@ -46,6 +47,30 @@ export async function GET(permintaan: Request) {
   const db = createAdminClient();
   const kini = hitungHariIni();
 
+  // Cadangan jadwal menumpang di sini karena Vercel hanya memberi
+  // dua slot cron dan keduanya sudah terpakai. Dikerjakan SEBELUM
+  // pemeriksaan hari libur di bawah: pengingat tugas memang tidak
+  // pantas datang pada hari orang tidak bekerja, tetapi cadangan
+  // tidak peduli hari apa -- dan Senin yang kebetulan tanggal
+  // merah tidak boleh melewatkan cadangan satu minggu penuh.
+  //
+  // Dibungkus penangkap galat, dan itu bukan kehati-hatian
+  // berlebihan: cadangan adalah tamu di rute ini. Kalau
+  // penyusunan Excel-nya gagal, yang batal harus cadangannya
+  // saja -- bukan pengingat tugas yang sudah diandalkan orang
+  // tiap pagi. Hari Senin justru hari pengingat paling
+  // dibutuhkan, dan itu hari yang sama dengan cadangan berjalan.
+  let cadangan;
+  try {
+    cadangan = await cadanganMingguan(db, kini);
+  } catch (galat) {
+    cadangan = {
+      dikirim: 0,
+      gagal: [galat instanceof Error ? galat.message : String(galat)],
+      dilewati: null,
+    };
+  }
+
   // Sabtu, Minggu, dan tanggal merah dilewati. Pengingat yang datang
   // pada hari orang tidak bekerja cepat dianggap gangguan — dan yang
   // dianggap gangguan akan diabaikan juga pada hari kerja.
@@ -54,7 +79,7 @@ export async function GET(permintaan: Request) {
   const bekerja = hariKerja(kini, libur);
 
   if (!bekerja) {
-    return NextResponse.json({ tanggal: kini, libur: true, jumlah: 0, hasil: [] });
+    return NextResponse.json({ tanggal: kini, libur: true, jumlah: 0, hasil: [], cadangan });
   }
 
   const kemarin = geser(kini, -1);
@@ -147,5 +172,5 @@ export async function GET(permintaan: Request) {
     );
   }
 
-  return NextResponse.json({ tanggal: kini, jumlah: hasil.length, hasil });
+  return NextResponse.json({ tanggal: kini, jumlah: hasil.length, hasil, cadangan });
 }

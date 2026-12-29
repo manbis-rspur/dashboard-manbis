@@ -13,7 +13,7 @@ export function TabModul({
   hrefHarian = "/jadwal",
   hrefMingguan = "/jadwal?tab=mingguan",
 }: {
-  aktif: "harian" | "mingguan" | "perubahan" | "dokter";
+  aktif: "harian" | "mingguan" | "perubahan" | "dokter" | "ekspor";
   hrefHarian?: string;
   hrefMingguan?: string;
 }) {
@@ -22,6 +22,7 @@ export function TabModul({
     { kunci: "mingguan", label: "Jadwal Mingguan", href: hrefMingguan },
     { kunci: "perubahan", label: "Daftar Perubahan", href: "/jadwal/perubahan" },
     { kunci: "dokter", label: "Data Dokter", href: "/jadwal/dokter" },
+    { kunci: "ekspor", label: "Ekspor", href: "/jadwal/ekspor" },
   ];
 
   return (
