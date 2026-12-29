@@ -45,7 +45,11 @@ export default async function PapanTugasUnit() {
 
   const [{ data: orang }, { data: tugas }] = await Promise.all([
     supabase
-      .from("pengguna")
+      // pengguna_unit, bukan pengguna: akun yang izinnya hanya
+      // urusan Jadwal Dokter -- Wadir Yanmed dan staf pendaftaran --
+      // bukan anggota Manbis, dan tidak pernah pantas muncul di
+      // daftar ini. Tampilannya disaring cuma_jadwal() di migrasi 60.
+      .from("pengguna_unit")
       .select("id, nama, jabatan")
       .eq("aktif", true)
       .order("id"),
