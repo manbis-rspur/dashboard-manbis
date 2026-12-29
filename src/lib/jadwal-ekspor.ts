@@ -48,7 +48,7 @@ type PerubahanMentah = {
   jd_checklist: { target: string; selesai: boolean }[];
 };
 
-type Baris = {
+export type Baris = {
   poli: string;
   urutan: number;
   dokter: string;
@@ -60,7 +60,7 @@ type Baris = {
   web: boolean;
 };
 
-async function ambilSesi(
+export async function sesiBerlaku(
   supabase: SupabaseClient,
   kini: string,
 ): Promise<Baris[]> {
@@ -103,7 +103,7 @@ export async function lembarJadwal(
   supabase: SupabaseClient,
   kini: string,
 ): Promise<Lembar[]> {
-  const sesi = await ambilSesi(supabase, kini);
+  const sesi = await sesiBerlaku(supabase, kini);
 
   const { data: ubah } = await supabase
     .from("jd_perubahan")
@@ -190,7 +190,7 @@ export async function teksVideo(
   supabase: SupabaseClient,
   kini: string,
 ): Promise<string> {
-  const sesi = await ambilSesi(supabase, kini);
+  const sesi = await sesiBerlaku(supabase, kini);
 
   const perPoli = new Map<string, Baris[]>();
   for (const s of sesi) perPoli.set(s.poli, [...(perPoli.get(s.poli) ?? []), s]);
