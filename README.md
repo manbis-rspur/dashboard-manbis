@@ -45,12 +45,25 @@ Spesifikasi lengkapnya ada di [`docs/SPEC-modul-jadwal-dokter.md`](docs/SPEC-mod
 
 Di **Pengaturan → Pengguna**, dua langkah:
 
-1. **Tambah anggota unit** — nama lengkap beserta gelar, jabatan, email
-   kantor, dan peran. Pilih **Staf**, bukan Admin: Admin melihat seluruh
-   menu unit.
+1. **Tambah anggota unit** — nama lengkap beserta gelar, jabatan, email,
+   dan peran. Pilih **Staf**, bukan Admin: Admin melihat seluruh menu unit.
 2. Di baris orang itu, isi **kata sandi awal** (minimal 8 karakter).
    Akun loginnya langsung jadi dan emailnya dianggap terverifikasi.
    Mintalah yang bersangkutan menggantinya setelah masuk pertama kali.
+
+Emailnya **tidak harus kotak surat sungguhan**. Supabase menyimpan
+identitas sebagai email, jadi kolomnya wajib diisi, tetapi akun dibuat
+dengan `email_confirm: true` sehingga tidak ada surel verifikasi yang
+dikirim ke mana pun, dan dashboard ini memang tidak punya jalur "lupa kata
+sandi lewat email". Untuk akun yang melekat pada meja, bukan pada orang —
+staf pendaftaran, misalnya — pakai alamat internal seperti
+`pendaftaran@rspur.local`. Yang bersangkutan mengetiknya apa adanya di
+kolom Email halaman masuk.
+
+Konsekuensinya: kata sandi yang terlupa hanya bisa disetel ulang oleh
+Koordinator, dan alamat `.local` tidak akan pernah bisa menerima
+pemulihan lewat surel seandainya kelak ditambahkan. Untuk akun yang
+dipakai satu orang bertahun-tahun, email kantor sungguhan lebih aman.
 
 Lalu centang izinnya. Untuk **Wadir Yanmed** dan **staf pendaftaran**
 cukup dua: *Jadwal Dokter — melihat* dan *Jadwal Dokter — centang HFIS*.
