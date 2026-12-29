@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { tolakJikaCumaJadwal } from "@/lib/akses";
 
 type Baris = {
   id: number;
@@ -30,6 +31,10 @@ const tanggalPanjang = new Intl.DateTimeFormat("id-ID", {
 export default async function HalamanBukuNomor({
   searchParams,
 }: PageProps<"/penomoran/buku-nomor">) {
+  // Halaman milik unit Manajemen Bisnis. Yang hanya mengurus
+  // jadwal dikembalikan ke modulnya; menu yang disembunyikan
+  // tidak menghalangi alamat yang diketik langsung.
+  await tolakJikaCumaJadwal();
   const q = await searchParams;
   const supabase = await createClient();
 

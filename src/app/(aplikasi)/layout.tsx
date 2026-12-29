@@ -8,10 +8,11 @@ import { keluar } from "@/lib/auth-actions";
 import { wajibLogin } from "@/lib/auth";
 import { bacaIdentitas } from "@/lib/identitas";
 import { bacaLonceng } from "@/lib/notifikasi";
-import { bolehAkses, punyaIzin } from "@/lib/akses";
+import { bolehAkses, cumaJadwal, punyaIzin } from "@/lib/akses";
 import { gayaWarna } from "@/lib/gaya-warna";
 import { createClient } from "@/lib/supabase/server";
 
+/** Menu milik unit Manajemen Bisnis sendiri. */
 const MENU: ButirMenu[] = [
   { href: "/", label: "Beranda", ikon: "beranda" },
   { href: "/tugas", label: "Tugas", ikon: "tugas" },
@@ -49,9 +50,28 @@ export default async function LayoutAplikasi({ children }: LayoutProps<"/">) {
   const bolehPapanTugas =
     (await punyaIzin("tugas_unit")) || pengguna.peran === "Admin";
 
+  const bolehJadwal = await bolehAkses("jadwal");
+
+  /*
+   * Staf pendaftaran dan Wadir Yanmed masuk ke sini untuk satu hal
+   * saja. Beranda, Tugas, Penomoran, Obrolan, dan Rekap adalah isi
+   * pekerjaan unit Manajemen Bisnis, bukan milik mereka.
+   *
+   * Kelima akun yang sudah ada tidak terpengaruh: tidak satu pun
+   * dari mereka memegang izin 'jadwal', jadi jawabannya selalu
+   * false dan menunya tetap seperti kemarin.
+   */
+  const jadwalSaja = await cumaJadwal();
+
+  const BUTIR_JADWAL: ButirMenu = {
+    href: "/jadwal",
+    label: "Jadwal Dokter",
+    ikon: "jadwal",
+  };
+
   const lonceng = await bacaLonceng();
 
-  const menu: ButirMenu[] = [
+  const menu: ButirMenu[] = jadwalSaja ? [BUTIR_JADWAL] : [
     ...MENU,
     ...(bolehKomplain
       ? [{ href: "/komplain", label: "Komplain", ikon: "komplain" as const }]
@@ -59,6 +79,7 @@ export default async function LayoutAplikasi({ children }: LayoutProps<"/">) {
     ...(bolehPublikasi
       ? [{ href: "/publikasi", label: "Publikasi", ikon: "publikasi" as const }]
       : []),
+    ...(bolehJadwal ? [BUTIR_JADWAL] : []),
     { href: "/rekap", label: "Rekap", ikon: "rekap" },
     ...(bolehPapanTugas
       ? [{ href: "/pengaturan/hari-libur", label: "Hari Libur", ikon: "waktu" as const }]

@@ -13,10 +13,17 @@ export default async function HalamanPengguna() {
 
   const { data: akses } = await supabase
     .from("akses_modul")
-    .select("pengguna_id, modul")
-    .eq("modul", "komplain");
+    .select("pengguna_id, modul");
 
-  const berizin = new Set((akses ?? []).map((a) => a.pengguna_id));
+  // Dikelompokkan per orang: satu orang bisa memegang beberapa izin
+  // sekaligus -- staf pendaftaran, misalnya, melihat jadwal sekaligus
+  // mencentang HFIS.
+  const berizin = new Map<number, string[]>();
+  for (const a of akses ?? []) {
+    const punya = berizin.get(a.pengguna_id) ?? [];
+    punya.push(String(a.modul));
+    berizin.set(a.pengguna_id, punya);
+  }
 
   const daftar: BarisPengguna[] = (data ?? []).map((p) => ({
     id: p.id,
@@ -26,7 +33,7 @@ export default async function HalamanPengguna() {
     peran: p.peran,
     aktif: p.aktif,
     punyaAkun: p.auth_user_id !== null,
-    bolehKomplain: berizin.has(p.id),
+    modul: berizin.get(p.id) ?? [],
   }));
 
   return (

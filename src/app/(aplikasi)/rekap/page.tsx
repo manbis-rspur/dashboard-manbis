@@ -1,4 +1,4 @@
-import { bolehAkses } from "@/lib/akses";
+import { bolehAkses, tolakJikaCumaJadwal } from "@/lib/akses";
 import { wajibLogin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SLA_JAM, pecahKategori, pokokKategori } from "@/lib/komplain-pilihan";
@@ -88,6 +88,10 @@ function kelompokkan(nilai: (string | null)[]): [string, string][] {
 }
 
 export default async function HalamanRekap({ searchParams }: PageProps<"/rekap">) {
+  // Halaman milik unit Manajemen Bisnis. Yang hanya mengurus
+  // jadwal dikembalikan ke modulnya; menu yang disembunyikan
+  // tidak menghalangi alamat yang diketik langsung.
+  await tolakJikaCumaJadwal();
   await wajibLogin();
   const q = await searchParams;
 

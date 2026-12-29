@@ -2,7 +2,7 @@ import Link from "next/link";
 import Ikon, { type NamaIkon } from "@/components/ikon";
 import { wajibLogin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { bolehAkses } from "@/lib/akses";
+import { bolehAkses, tolakJikaCumaJadwal } from "@/lib/akses";
 import {
   BERULANG,
   MASIH_TERBUKA,
@@ -215,6 +215,10 @@ function Modul({
 }
 
 export default async function Beranda() {
+  // Halaman milik unit Manajemen Bisnis. Yang hanya mengurus
+  // jadwal dikembalikan ke modulnya; menu yang disembunyikan
+  // tidak menghalangi alamat yang diketik langsung.
+  await tolakJikaCumaJadwal();
   const pengguna = await wajibLogin();
   const supabase = await createClient();
   const sekarang = new Date();

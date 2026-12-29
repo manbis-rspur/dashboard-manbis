@@ -14,6 +14,7 @@ export type NamaIkon =
   | "penomoran"
   | "komplain"
   | "mcu"
+  | "jadwal"
   | "publikasi"
   | "obrolan"
   | "rekap"
@@ -82,6 +83,12 @@ const GAMBAR: Record<NamaIkon, string[]> = {
     "M9.4 17v-3",
     "M12 17v-5.4",
     "M14.6 17v-2",
+  ],
+  jadwal: [
+    "M5.4 6.8h13.2a1 1 0 0 1 1 1v10.8a1 1 0 0 1-1 1H5.4a1 1 0 0 1-1-1V7.8a1 1 0 0 1 1-1z",
+    "M4.4 10.8h15.2",
+    "M8.6 4.4v4",
+    "M15.4 4.4v4",
   ],
   waktu: ["M12 4.4a7.6 7.6 0 1 0 0 15.2 7.6 7.6 0 0 0 0-15.2z", "M12 7.8V12l3 1.8"],
   panah: ["M9.6 6.4l5.6 5.6-5.6 5.6"],

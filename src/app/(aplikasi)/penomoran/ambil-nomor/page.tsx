@@ -1,7 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
 import { FormAmbil, type Jenis } from "./form-ambil";
+import { tolakJikaCumaJadwal } from "@/lib/akses";
 
 export default async function HalamanAmbilNomor() {
+  // Halaman milik unit Manajemen Bisnis. Yang hanya mengurus
+  // jadwal dikembalikan ke modulnya; menu yang disembunyikan
+  // tidak menghalangi alamat yang diketik langsung.
+  await tolakJikaCumaJadwal();
   const supabase = await createClient();
 
   const { data: jenis } = await supabase
