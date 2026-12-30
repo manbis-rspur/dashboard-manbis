@@ -142,7 +142,7 @@ export default async function JadwalPublik({
                         >
                           {s.dokter}
                         </span>
-                        <span className="tabular-nums text-sm text-tinta-3">
+                        <span className="tabular-nums text-sm text-tinta-2">
                           {jam(s.jam_mulai)}–{jam(s.jam_selesai)}
                         </span>
                         {tutup && (

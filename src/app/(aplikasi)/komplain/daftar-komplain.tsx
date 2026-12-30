@@ -27,7 +27,7 @@ const waktuSingkat = new Intl.DateTimeFormat("id-ID", {
 });
 
 function warnaStatus(status: string) {
-  if (status === "Selesai") return "bg-navy-muda text-navy";
+  if (status === "Selesai") return "bg-hijau-muda text-hijau";
   if (status === "Diproses") return "bg-[#f0e7d4] text-oker";
   return "bg-permukaan-2 text-tinta-2";
 }
@@ -35,7 +35,7 @@ function warnaStatus(status: string) {
 function warnaGrading(grading: string | null) {
   if (grading === "Merah") return "bg-[#f1dfe1] text-merah";
   if (grading === "Kuning") return "bg-[#f0e7d4] text-oker";
-  if (grading === "Hijau") return "bg-navy-muda text-navy";
+  if (grading === "Hijau") return "bg-hijau-muda text-hijau";
   return "bg-permukaan-2 text-tinta-3";
 }
 
@@ -165,7 +165,7 @@ export function DaftarKomplain({ baris }: { baris: BarisKomplain[] }) {
                     {b.slaJam === null ? (
                       <span className="text-tinta-3">belum ditanggapi</span>
                     ) : (
-                      <span className={b.slaStatus === "Breach" ? "text-merah" : "text-navy"}>
+                      <span className={b.slaStatus === "Breach" ? "text-merah" : "text-hijau"}>
                         {b.slaJam} jam
                       </span>
                     )}

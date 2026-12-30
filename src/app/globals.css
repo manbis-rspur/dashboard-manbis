@@ -27,7 +27,11 @@
      elemen navy di sekitarnya. */
   --color-tinta: #0d1b2a;
   --color-tinta-2: #3b4a5a;
-  --color-tinta-3: #6b7a8a;
+  /* #5b6b7c, bukan yang lebih terang: kontrasnya 5,5 banding 1 di
+     atas putih. Nada yang lebih muda sempat dipakai dan jatuh ke 4,4
+     -- di bawah ambang 4,5 yang lazim dipakai, padahal token ini
+     menanggung hampir semua tulisan sekunder di dashboard. */
+  --color-tinta-3: #5b6b7c;
 
   /* Dua ketebalan garis. Yang tipis untuk memisahkan baris di dalam
      satu kartu, yang tegas untuk tepi kartu dan kepala tabel. */
@@ -40,9 +44,7 @@
   --color-hijau: #1f6b4f;
   --color-hijau-muda: #e3f1ea;
   --color-oker: #8a5b12;
-  --color-oker-muda: #f8efdf;
   --color-merah: #9b332c;
-  --color-merah-muda: #fbe9e7;
 
   /* Biru penanda "Pengganti" di Jadwal Dokter. Dibuat lebih terang
      dan lebih hidup daripada navy, sebab keduanya kini muncul
@@ -60,7 +62,6 @@
      yang pantas dihias bayangan tebal. */
   --shadow-lembut: 0 1px 2px rgb(13 27 42 / 0.04), 0 1px 3px rgb(13 27 42 / 0.05);
   --shadow-angkat: 0 2px 4px rgb(13 27 42 / 0.04), 0 12px 28px rgb(13 27 42 / 0.08);
-  --shadow-navy: 0 1px 2px rgb(1 41 77 / 0.18), 0 8px 20px rgb(1 75 140 / 0.22);
 
   /* Lengkung yang agak besar terasa lebih tenang dan mahal daripada
      sudut 4px yang biasa dipakai alat administrasi. */
@@ -199,39 +200,6 @@ button:disabled,
 .berurutan > *:nth-child(7) { animation-delay: 240ms; }
 .berurutan > *:nth-child(n + 8) { animation-delay: 280ms; }
 
-/* Kartu yang bisa dibuka terangkat sedikit saat disentuh kursor.
-   Satu piksel saja -- yang lebih tinggi terbaca sebagai kartu yang
-   melompat, bukan kartu yang menyambut. */
-.kartu-angkat {
-  transition: box-shadow var(--gerak-sedang) var(--gerak),
-    transform var(--gerak-sedang) var(--gerak),
-    border-color var(--gerak-sedang) var(--gerak);
-}
-.kartu-angkat:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-angkat);
-  border-color: var(--color-garis-tegas);
-}
-
-/* Garis yang tumbuh di bawah tab terpilih, alih-alih muncul begitu
-   saja. Dipakai di tab modul. */
-@keyframes garis-tumbuh {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-.garis-tab::after {
-  content: "";
-  position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--color-navy);
-  transform-origin: left center;
-  animation: garis-tumbuh var(--gerak-sedang) var(--gerak) both;
-}
-
 /* Sebagian orang pusing melihat gerakan. Hormati setelan itu:
    tanda tekan tetap ada, tapi lewat warna, bukan gerak. */
 @media (prefers-reduced-motion: reduce) {
@@ -239,12 +207,8 @@ button:disabled,
   .denyut,
   .masuk-halus,
   .masuk-halaman,
-  .berurutan > *,
-  .garis-tab::after {
+  .berurutan > * {
     animation: none;
-  }
-  .kartu-angkat:hover {
-    transform: none;
   }
   .ditekan {
     box-shadow: 0 0 0 4px var(--warna-kedip);

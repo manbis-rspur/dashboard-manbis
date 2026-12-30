@@ -132,7 +132,7 @@ export function warnaPrioritas(prioritas: string): string {
 }
 
 export function warnaStatus(status: string): string {
-  if (status === "Selesai") return "bg-navy-muda text-navy";
+  if (status === "Selesai") return "bg-hijau-muda text-hijau";
   if (status === "Dikerjakan") return "bg-[#dce4ec] text-[#2f4e6b]";
   if (status === "Ditunda") return "bg-[#f6efe2] text-oker";
   if (status === "Batal") return "bg-permukaan-2 text-tinta-3";

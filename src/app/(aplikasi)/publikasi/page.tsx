@@ -22,7 +22,7 @@ const tanggal = new Intl.DateTimeFormat("id-ID", {
 
 /** Warna lencana putusan Koordinator. */
 function warnaStatus(status: string) {
-  if (status === "Disetujui") return "border-navy bg-navy-muda/60 text-navy";
+  if (status === "Disetujui") return "border-hijau bg-hijau-muda/60 text-hijau";
   if (status === "Perlu revisi") return "border-oker bg-[#f6efe2] text-oker";
   return "border-garis bg-permukaan-2 text-tinta-3";
 }

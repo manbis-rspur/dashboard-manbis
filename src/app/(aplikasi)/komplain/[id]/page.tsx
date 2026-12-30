@@ -114,7 +114,7 @@ export default async function HalamanDetailKomplain({
         )}
 
         {k.sla_jam !== null && (
-          <p className={`mt-1 text-sm ${k.sla_status === "Breach" ? "text-merah" : "text-navy"}`}>
+          <p className={`mt-1 text-sm ${k.sla_status === "Breach" ? "text-merah" : "text-hijau"}`}>
             Ditanggapi setelah {Number(k.sla_jam)} jam
             {k.sla_status === "Breach"
               ? ` — melewati ambang ${SLA_JAM} jam`

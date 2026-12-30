@@ -91,7 +91,7 @@ export default async function LayoutAplikasi({ children }: LayoutProps<"/">) {
     <div className="flex min-h-full flex-col">
       <Kedip />
 
-      <header className="sticky top-0 z-40 border-b border-garis bg-permukaan/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-garis bg-permukaan/95 backdrop-blur-xl">
         {/* Pita navy di bibir atas layar. Tipis saja — penanda milik
             siapa halaman ini, bukan hiasan. Gradasinya membuat
             ujung-ujungnya meredup, jadi tidak terbaca sebagai balok
