@@ -142,7 +142,7 @@ export default async function HalamanPublikasi() {
 
                 <Link prefetch={false}
                   href={`/publikasi/${d.id}`}
-                  className="rounded-lg bg-navy px-3 py-1.5 text-xs font-medium text-white hover:opacity-90"
+                  className="rounded-lg bg-navy px-3 py-1.5 text-xs font-medium text-white hover:bg-navy-tua"
                 >
                   {d.isi === null ? "Buka" : "Buka & sunting"}
                 </Link>

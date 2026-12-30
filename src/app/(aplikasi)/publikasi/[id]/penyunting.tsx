@@ -71,7 +71,7 @@ export function Penyunting({ id, isiAwal }: { id: number; isiAwal: string }) {
         <button
           type="submit"
           disabled={sedang || !berubah}
-          className="rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+          className="rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-50"
         >
           {sedang ? "Menyimpan…" : "Simpan suntingan"}
         </button>

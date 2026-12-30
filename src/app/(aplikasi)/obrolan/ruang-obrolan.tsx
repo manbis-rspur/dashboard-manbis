@@ -194,7 +194,7 @@ export function RuangObrolan({
           <button
             type="submit"
             disabled={sibuk || !teks.trim()}
-            className="rounded-lg bg-navy px-5 py-2 font-medium text-white hover:opacity-90 disabled:opacity-50"
+            className="rounded-lg bg-navy px-5 py-2 font-medium text-white hover:bg-navy-tua disabled:opacity-50"
           >
             Kirim
           </button>

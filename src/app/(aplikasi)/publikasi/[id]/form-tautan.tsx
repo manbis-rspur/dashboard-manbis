@@ -32,7 +32,7 @@ export function FormTautan({
           href={tautanAwal}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-block rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+          className="mt-3 inline-block rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua"
         >
           Buka di Google Docs / Drive
         </a>

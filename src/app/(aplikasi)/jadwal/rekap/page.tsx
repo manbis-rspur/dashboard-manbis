@@ -115,7 +115,7 @@ export default async function HalamanRekap({
           <PilihBulan bulan={bulan} daftar={daftar} />
           <a
             href={`/api/jadwal/rekap?bulan=${bulan}`}
-            className="rounded-lg bg-navy px-3 py-1.5 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-lg bg-navy px-3 py-1.5 text-sm font-medium text-white hover:bg-navy-tua"
           >
             Unduh Excel
           </a>

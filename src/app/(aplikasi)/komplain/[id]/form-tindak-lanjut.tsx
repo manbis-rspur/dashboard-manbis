@@ -211,7 +211,7 @@ export function FormTindakLanjut({ awal }: { awal: NilaiAwal }) {
       <button
         type="submit"
         disabled={sedang}
-        className="w-fit rounded-lg bg-navy px-5 py-2.5 font-medium text-white hover:opacity-90 disabled:opacity-60"
+        className="w-fit rounded-lg bg-navy px-5 py-2.5 font-medium text-white hover:bg-navy-tua disabled:opacity-60"
       >
         {sedang ? "Menyimpan…" : "Simpan tindak lanjut"}
       </button>

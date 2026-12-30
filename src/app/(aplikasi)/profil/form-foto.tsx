@@ -90,7 +90,7 @@ export function FormFoto({ nama, foto }: { nama: string; foto: string | null }) 
             type="button"
             disabled={sibuk}
             onClick={() => berkasRef.current?.click()}
-            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-60"
           >
             {sibuk ? "Memproses…" : foto ? "Ganti foto" : "Unggah foto"}
           </button>
@@ -111,7 +111,7 @@ export function FormFoto({ nama, foto }: { nama: string; foto: string | null }) 
           Foto dipotong persegi otomatis. JPG atau PNG, maksimal 15 MB.
         </p>
 
-        {pesan && <p className="text-sm text-navy">{pesan}</p>}
+        {pesan && <p className="text-sm text-hijau">{pesan}</p>}
         {galat && <p className="text-sm text-merah">{galat}</p>}
 
         <input

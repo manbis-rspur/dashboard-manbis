@@ -171,7 +171,7 @@ export function FormIdentitas({
                 type="button"
                 disabled={sibuk}
                 onClick={() => berkasRef.current?.click()}
-                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-60"
               >
                 {sibuk ? "Memproses…" : logo ? "Ganti logo" : "Unggah logo"}
               </button>
@@ -233,7 +233,7 @@ export function FormIdentitas({
             type="button"
             disabled={sibuk}
             onClick={() => kopRef.current?.click()}
-            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-60"
           >
             {sibuk ? "Memproses…" : kop ? "Ganti kop surat" : "Unggah kop surat"}
           </button>
@@ -301,13 +301,13 @@ export function FormIdentitas({
             }
             setSibuk(false);
           }}
-          className="w-fit rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+          className="w-fit rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-60"
         >
           Simpan alamat
         </button>
       </section>
 
-      {pesan && <p className="text-sm text-navy">{pesan}</p>}
+      {pesan && <p className="text-sm text-hijau">{pesan}</p>}
       {galat && <p className="text-sm text-merah">{galat}</p>}
     </div>
   );
