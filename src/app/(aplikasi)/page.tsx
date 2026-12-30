@@ -36,17 +36,17 @@ function Angka({
   keterangan?: string;
 }) {
   return (
-    <div className="rounded-xl border border-garis bg-permukaan p-4 shadow-lembut">
+    <div className="rounded-kartu border border-garis bg-permukaan p-4 shadow-lembut">
       <div className="flex items-center gap-2 text-tinta-3">
         <Ikon nama={ikon} ukuran={15} />
         <span className="text-[0.65rem] font-semibold uppercase tracking-[0.13em]">
           {label}
         </span>
       </div>
-      <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums">
+      <p className="mt-2.5 text-[1.75rem] font-semibold leading-none tracking-tight tabular-nums text-navy-tua">
         {nilai}
       </p>
-      {keterangan && <p className="text-xs text-tinta-3">{keterangan}</p>}
+      {keterangan && <p className="mt-1.5 text-xs text-tinta-3">{keterangan}</p>}
     </div>
   );
 }
@@ -75,12 +75,16 @@ function PanelTugas({
 
   return (
     <section
-      className={`rounded-2xl border bg-permukaan p-5 shadow-lembut ${
+      className={`rounded-kartu border bg-permukaan p-6 shadow-lembut ${
         lewat.length > 0 ? "border-merah" : "border-garis"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-tinta-3">
+        {/* Judul panel ini navy, bukan abu-abu seperti judul bagian
+            lain. Inilah satu-satunya blok di Beranda yang dibaca orang
+            saat terburu-buru, jadi ia boleh satu tingkat lebih nyaring
+            dari sisanya. */}
+        <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy">
           <Ikon nama="tugas" ukuran={14} />
           Pekerjaan hari ini
         </h2>
@@ -195,7 +199,7 @@ function Modul({
   return (
     <Link prefetch={false}
       href={href}
-      className="group flex flex-col gap-2 rounded-xl border border-garis bg-permukaan p-5 shadow-lembut transition hover:border-navy hover:shadow-angkat"
+      className="group flex flex-col gap-2 rounded-kartu border border-garis bg-permukaan p-5 shadow-lembut transition hover:border-navy hover:shadow-angkat"
     >
       <div className="flex items-center gap-3">
         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-muda text-navy">
@@ -318,28 +322,32 @@ export default async function Beranda() {
   });
 
   return (
-    <div className="flex flex-col gap-8">
-      <section className="overflow-hidden rounded-2xl border border-garis bg-permukaan shadow-lembut">
-        <div className="flex flex-wrap items-end justify-between gap-4 bg-navy-muda/60 px-6 py-6">
-          <div>
-            <p className="flex items-center gap-1.5 text-xs text-tinta-3">
-              <Ikon nama="waktu" ukuran={13} />
-              {hariIni}
-            </p>
-            <h1 className="mt-1.5 text-2xl font-semibold tracking-tight">
-              Selamat datang, {pengguna.nama.split(",")[0]}
-            </h1>
-            <p className="mt-0.5 text-tinta-2">{pengguna.jabatan}</p>
-          </div>
-          <Link prefetch={false}
-            href="/penomoran/ambil-nomor"
-            className="flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-medium text-white shadow-lembut hover:opacity-90"
-          >
-            <Ikon nama="tambah" ukuran={16} />
-            Ambil nomor surat
-          </Link>
+    <div className="flex flex-col gap-10">
+      {/* Sambutan tidak lagi dibungkus kartu berpita navy. Di atas
+          latar yang kini putih, satu blok berwarna di paling atas
+          menarik perhatian lebih keras daripada isinya sendiri.
+          Ruang kosong dan ukuran huruf sudah cukup menandai bahwa ini
+          kepala halaman; garis rambut di bawahnya yang memisahkannya
+          dari pekerjaan hari ini. */}
+      <header className="flex flex-wrap items-end justify-between gap-5 border-b border-garis pb-7">
+        <div>
+          <p className="flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-tinta-3">
+            <Ikon nama="waktu" ukuran={13} />
+            {hariIni}
+          </p>
+          <h1 className="mt-2 text-[1.75rem] font-semibold leading-tight tracking-tight text-navy-tua">
+            Selamat datang, {pengguna.nama.split(",")[0]}
+          </h1>
+          <p className="mt-1 text-tinta-2">{pengguna.jabatan}</p>
         </div>
-      </section>
+        <Link prefetch={false}
+          href="/penomoran/ambil-nomor"
+          className="flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-medium text-white shadow-lembut hover:bg-navy-tua"
+        >
+          <Ikon nama="tambah" ukuran={16} />
+          Ambil nomor surat
+        </Link>
+      </header>
 
       <PanelTugas
         lewat={tugasLewat}
@@ -348,7 +356,7 @@ export default async function Beranda() {
         kini={kini}
       />
 
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="berurutan grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Angka
           ikon="penomoran"
           nilai={count ?? 0}
@@ -385,7 +393,7 @@ export default async function Beranda() {
             <Ikon nama="centang" ukuran={14} />
             Nomor terakhir diambil
           </h2>
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-garis bg-permukaan p-5 shadow-lembut">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-kartu border border-garis bg-permukaan p-5 shadow-lembut">
             <div>
               <p className="font-mono text-lg font-semibold">
                 {terakhir.nomor_lengkap}
@@ -412,7 +420,7 @@ export default async function Beranda() {
           Modul
         </h2>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="berurutan grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Modul
             href="/tugas"
             ikon="tugas"
@@ -481,12 +489,12 @@ export default async function Beranda() {
               href="/pengaturan/aplikasi"
               ikon="tampilan"
               judul="Tampilan"
-              isi="Logo RSPUR dan warna yang dipakai di seluruh halaman."
+              isi="Logo RSPUR dan kop surat yang dipakai di dokumen cetak."
               terbatas
             />
           )}
 
-          <div className="flex flex-col gap-2 rounded-xl border border-dashed border-garis p-5">
+          <div className="flex flex-col gap-2 rounded-kartu border border-dashed border-garis p-5">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-dashed border-garis text-tinta-3">
               <Ikon nama="tambah" ukuran={18} />
             </span>
