@@ -46,12 +46,12 @@ export function FormTugas(isian: Isian) {
         <button
           type="button"
           onClick={() => setBuka(true)}
-          className="flex w-fit items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-medium text-white shadow-lembut hover:opacity-90"
+          className="flex w-fit items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-medium text-white shadow-lembut hover:bg-navy-tua"
         >
           <Ikon nama="tambah" ukuran={16} />
           Tulis tugas baru
         </button>
-        {kabar && <p className="text-sm text-navy">{kabar}</p>}
+        {kabar && <p className="text-sm text-hijau">{kabar}</p>}
       </div>
     );
   }
@@ -167,7 +167,7 @@ function IsiFormulir({
   return (
     <form
       action={(formData) => mulai(() => kirim(formData))}
-      className="flex flex-col gap-3 rounded-xl border border-garis bg-permukaan p-5 shadow-lembut"
+      className="flex flex-col gap-3 rounded-kartu border border-garis bg-permukaan p-5 shadow-lembut"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-tinta-3">
@@ -183,7 +183,7 @@ function IsiFormulir({
         </button>
       </div>
 
-      {kabar && <p className="text-sm text-navy">{kabar}</p>}
+      {kabar && <p className="text-sm text-hijau">{kabar}</p>}
 
       <input
         name="judul"
@@ -342,7 +342,7 @@ function IsiFormulir({
         <button
           type="submit"
           disabled={sedang}
-          className="w-fit rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+          className="w-fit rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-60"
         >
           {sedang ? (tahap ?? "Menyimpan…") : "Tambahkan"}
         </button>

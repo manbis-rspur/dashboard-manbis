@@ -51,7 +51,7 @@ function FormAkun({ pengguna }: { pengguna: BarisPengguna }) {
       <button
         type="submit"
         disabled={sedang}
-        className="rounded-lg bg-navy px-3 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+        className="rounded-lg bg-navy px-3 py-2 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-60"
       >
         {sedang ? "Membuat…" : "Buatkan akun"}
       </button>
@@ -212,7 +212,7 @@ export function DaftarPengguna({ daftar }: { daftar: BarisPengguna[] }) {
               <button
                 type="submit"
                 disabled={sedangTambah}
-                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-60"
               >
                 {sedangTambah ? "Menyimpan…" : "Simpan anggota"}
               </button>

@@ -39,7 +39,7 @@ export function FormTelegram({ chatIdAwal }: { chatIdAwal: string | null }) {
           <button
             type="submit"
             disabled={sedang}
-            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-60"
           >
             {sedang ? "Menyimpan…" : tersambung ? "Ganti" : "Sambungkan"}
           </button>

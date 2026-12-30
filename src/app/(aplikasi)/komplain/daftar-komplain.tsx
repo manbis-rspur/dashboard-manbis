@@ -176,7 +176,7 @@ export function DaftarKomplain({ baris }: { baris: BarisKomplain[] }) {
                       className={
                         b.status === "Selesai"
                           ? "rounded border border-garis px-3 py-1.5 text-xs font-medium text-tinta-2 hover:bg-permukaan-2"
-                          : "rounded bg-navy px-3 py-1.5 text-xs font-medium text-white hover:opacity-90"
+                          : "rounded bg-navy px-3 py-1.5 text-xs font-medium text-white hover:bg-navy-tua"
                       }
                     >
                       {b.status === "Selesai" ? "Lihat" : "Tindak lanjut"}

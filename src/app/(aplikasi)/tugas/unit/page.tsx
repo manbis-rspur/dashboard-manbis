@@ -121,7 +121,7 @@ export default async function PapanTugasUnit() {
       </div>
 
       <section className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-garis bg-permukaan p-4 shadow-lembut">
+        <div className="rounded-kartu border border-garis bg-permukaan p-4 shadow-lembut">
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.13em] text-tinta-3">
             Sedang berjalan
           </p>
@@ -130,7 +130,7 @@ export default async function PapanTugasUnit() {
           </p>
         </div>
         <div
-          className={`rounded-xl border bg-permukaan p-4 shadow-lembut ${
+          className={`rounded-kartu border bg-permukaan p-4 shadow-lembut ${
             totalLewat > 0 ? "border-merah" : "border-garis"
           }`}
         >
@@ -145,7 +145,7 @@ export default async function PapanTugasUnit() {
             {totalLewat}
           </p>
         </div>
-        <div className="rounded-xl border border-garis bg-permukaan p-4 shadow-lembut">
+        <div className="rounded-kartu border border-garis bg-permukaan p-4 shadow-lembut">
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.13em] text-tinta-3">
             Selesai hari ini
           </p>
@@ -169,7 +169,7 @@ export default async function PapanTugasUnit() {
         return (
           <section
             key={a.id}
-            className="flex flex-col gap-3 rounded-xl border border-garis bg-permukaan p-5 shadow-lembut"
+            className="flex flex-col gap-3 rounded-kartu border border-garis bg-permukaan p-5 shadow-lembut"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-medium">

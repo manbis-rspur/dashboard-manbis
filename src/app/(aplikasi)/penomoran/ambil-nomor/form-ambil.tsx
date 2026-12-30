@@ -41,7 +41,7 @@ export function FormAmbil({ daftarJenis }: { daftarJenis: Jenis[] }) {
           <button
             type="button"
             onClick={() => salin(hasil.nomor!)}
-            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua"
           >
             {tersalin ? "Tersalin" : "Salin nomor"}
           </button>
@@ -136,7 +136,7 @@ export function FormAmbil({ daftarJenis }: { daftarJenis: Jenis[] }) {
         <button
           type="submit"
           disabled={sedang}
-          className="rounded-lg bg-navy px-5 py-2.5 font-medium text-white transition hover:opacity-90 disabled:opacity-60"
+          className="rounded-lg bg-navy px-5 py-2.5 font-medium text-white transition hover:bg-navy-tua disabled:opacity-60"
         >
           {sedang ? "Mengambil…" : "Ambil nomor"}
         </button>

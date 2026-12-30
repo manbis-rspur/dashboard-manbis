@@ -121,14 +121,21 @@ export default async function HalamanTugas() {
     .slice(0, 15);
 
   return (
-    <div className="flex flex-col gap-7">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="flex flex-col gap-9">
+      {/* Susunannya sama dengan Beranda: tanggal sebagai label kecil
+          di atas, judul besar bernada navy tua, lalu garis rambut.
+          Dua halaman yang paling sering dibuka orang sebaiknya punya
+          kepala yang bentuknya sama, supaya mata tidak perlu
+          menyesuaikan diri tiap kali berpindah. */}
+      <header className="flex flex-wrap items-end justify-between gap-5 border-b border-garis pb-7">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Tugas Saya</h1>
-          <p className="mt-1 flex items-center gap-1.5 text-tinta-2">
-            <Ikon nama="waktu" ukuran={14} />
+          <p className="flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-tinta-3">
+            <Ikon nama="waktu" ukuran={13} />
             {tanggalPanjang.format(new Date())}
           </p>
+          <h1 className="mt-2 text-[1.75rem] font-semibold leading-tight tracking-tight text-navy-tua">
+            Tugas Saya
+          </h1>
         </div>
         {bolehPapan && (
           <Link
@@ -140,13 +147,13 @@ export default async function HalamanTugas() {
             Papan tugas unit
           </Link>
         )}
-      </div>
+      </header>
 
       <FormTugas hariIni={kini} saya={pengguna.id} anggota={anggota} />
 
       {terbuka.length === 0
         ? berjalan.length === 0 && (
-            <div className="rounded-xl border border-garis bg-permukaan px-5 py-10 text-center shadow-lembut">
+            <div className="rounded-kartu border border-garis bg-permukaan px-5 py-10 text-center shadow-lembut">
               <p className="font-medium">Daftar tugas Anda kosong.</p>
               <p className="mt-1 text-sm text-tinta-3">
                 Tulis satu saja dulu — yang paling mengganjal pikiran pagi ini.
@@ -163,11 +170,11 @@ export default async function HalamanTugas() {
                 >
                   <Ikon nama={KELOMPOK[k].ikon} ukuran={14} />
                   {KELOMPOK[k].judul}
-                  <span className="font-normal normal-case tracking-normal text-tinta-3">
+                  <span className="rounded-full bg-permukaan-2 px-2 py-0.5 font-normal normal-case tracking-normal tabular-nums text-tinta-3">
                     {kelompok[k].length}
                   </span>
                 </h2>
-                <ul className="flex flex-col gap-2">
+                <ul className="berurutan flex flex-col gap-2">
                   {kelompok[k].map((t) => (
                     <BarisTugas
                       key={t.id}
@@ -186,7 +193,7 @@ export default async function HalamanTugas() {
           <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-tinta-3">
             <Ikon nama="pengguna" ukuran={14} />
             Tugas berulang
-            <span className="font-normal normal-case tracking-normal text-tinta-3">
+            <span className="rounded-full bg-permukaan-2 px-2 py-0.5 font-normal normal-case tracking-normal tabular-nums text-tinta-3">
               {berjalan.length}
             </span>
           </h2>
@@ -195,7 +202,7 @@ export default async function HalamanTugas() {
             naik ke daftar di atas; sisanya menunggu gilirannya. Tetap terlihat
             Koordinator sebagai beban yang Anda tanggung.
           </p>
-          <ul className="flex flex-col gap-2">
+          <ul className="berurutan flex flex-col gap-2">
             {berjalan
               .filter((t) => !berjalanHariIni.includes(t))
               .map((t) => (
@@ -218,7 +225,7 @@ export default async function HalamanTugas() {
             <Ikon nama="centang" ukuran={14} />
             Sudah ditutup
           </h2>
-          <ul className="flex flex-col gap-2">
+          <ul className="berurutan flex flex-col gap-2">
             {selesai.map((t) => (
               <BarisTugas
                 key={t.id}

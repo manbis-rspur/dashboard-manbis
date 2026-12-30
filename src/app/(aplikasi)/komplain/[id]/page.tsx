@@ -224,7 +224,7 @@ export default async function HalamanDetailKomplain({
                 href={`/komplain/${k.id}/cetak`}
                 target="_blank"
                 rel="noopener"
-                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua"
               >
                 Cetak / simpan PDF
               </a>

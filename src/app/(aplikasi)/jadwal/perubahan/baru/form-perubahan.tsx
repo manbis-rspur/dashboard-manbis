@@ -586,7 +586,7 @@ export function FormPerubahan({
         <button
           type="submit"
           disabled={sedang}
-          className="rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+          className="rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-60"
         >
           {sedang ? "Menyimpan…" : "Simpan perubahan"}
         </button>

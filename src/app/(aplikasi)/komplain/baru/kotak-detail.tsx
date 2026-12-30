@@ -172,7 +172,7 @@ export function KotakDetail({
             <button
               type="button"
               onClick={terima}
-              className="rounded-lg bg-navy px-3 py-1.5 text-xs font-medium text-white transition hover:opacity-90"
+              className="rounded-lg bg-navy px-3 py-1.5 text-xs font-medium text-white transition hover:bg-navy-tua"
             >
               Pakai usulan ini
             </button>

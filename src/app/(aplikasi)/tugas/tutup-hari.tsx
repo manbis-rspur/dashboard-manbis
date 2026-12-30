@@ -22,7 +22,7 @@ export function TutupHari({ daftar, hariIni }: { daftar: Tugas[]; hariIni: strin
 
   if (daftar.length === 0) {
     return (
-      <section className="rounded-xl border border-garis bg-permukaan p-5 shadow-lembut">
+      <section className="rounded-kartu border border-garis bg-permukaan p-5 shadow-lembut">
         <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-tinta-3">
           <Ikon nama="centang" ukuran={14} />
           Tutup hari
@@ -37,7 +37,7 @@ export function TutupHari({ daftar, hariIni }: { daftar: Tugas[]; hariIni: strin
   return (
     <form
       action={kirim}
-      className="flex flex-col gap-4 rounded-xl border border-garis bg-permukaan p-5 shadow-lembut"
+      className="flex flex-col gap-4 rounded-kartu border border-garis bg-permukaan p-5 shadow-lembut"
     >
       <div>
         <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-tinta-3">
@@ -86,7 +86,7 @@ export function TutupHari({ daftar, hariIni }: { daftar: Tugas[]; hariIni: strin
       <button
         type="submit"
         disabled={sedang}
-        className="w-fit rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+        className="w-fit rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-60"
       >
         {sedang ? "Menyimpan…" : `Tutup hari — ${daftar.length} tugas`}
       </button>

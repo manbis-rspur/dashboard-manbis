@@ -81,7 +81,7 @@ export default async function HalamanDokumen({ params }: PageProps<"/publikasi/[
           </p>
           <a
             href={`/publikasi/${d.id}/berkas`}
-            className="mt-4 inline-block rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="mt-4 inline-block rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua"
           >
             Unduh versi terakhir
           </a>

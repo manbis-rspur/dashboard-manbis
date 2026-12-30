@@ -137,7 +137,7 @@ function IsiFormulir({
           <Link
             prefetch={false}
             href={`/komplain/${awal!.id}`}
-            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua"
           >
             Kembali ke komplain
           </Link>
@@ -160,7 +160,7 @@ function IsiFormulir({
         <div className="mt-5 flex flex-wrap gap-2">
           <Link prefetch={false}
             href="/komplain"
-            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua"
           >
             Lihat daftar komplain
           </Link>
@@ -346,7 +346,7 @@ function IsiFormulir({
         <button
           type="submit"
           disabled={sedang}
-          className="rounded-lg bg-navy px-5 py-2.5 font-medium text-white hover:opacity-90 disabled:opacity-60"
+          className="rounded-lg bg-navy px-5 py-2.5 font-medium text-white hover:bg-navy-tua disabled:opacity-60"
         >
           {sedang ? "Menyimpan…" : mengubah ? "Simpan perubahan" : "Simpan komplain"}
         </button>

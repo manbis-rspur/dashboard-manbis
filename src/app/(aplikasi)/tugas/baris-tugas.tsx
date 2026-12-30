@@ -66,7 +66,7 @@ export function BarisTugas({
 
   return (
     <li
-      className={`rounded-xl border bg-permukaan shadow-lembut ${warnaBingkai(desakan)}`}
+      className={`rounded-kartu border bg-permukaan shadow-lembut ${warnaBingkai(desakan)}`}
     >
       <details className="group">
         <summary className="flex cursor-pointer flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 marker:content-['']">
@@ -122,7 +122,7 @@ export function BarisTugas({
                 className={
                   sudahHariIni
                     ? "rounded-lg border border-garis px-2.5 py-1 text-xs font-medium text-tinta-3 hover:bg-permukaan-2"
-                    : "flex items-center gap-1.5 rounded-lg bg-navy px-2.5 py-1 text-xs font-medium text-white hover:opacity-90"
+                    : "flex items-center gap-1.5 rounded-lg bg-navy px-2.5 py-1 text-xs font-medium text-white hover:bg-navy-tua"
                 }
               >
                 {sudahHariIni ? "Batalkan tanda" : "Sudah hari ini"}
@@ -152,7 +152,7 @@ export function BarisTugas({
                   className={
                     berjalan
                       ? "flex items-center gap-1.5 rounded-lg border border-garis px-2.5 py-1 text-xs font-medium text-tinta-2 hover:bg-permukaan-2"
-                      : "flex items-center gap-1.5 rounded-lg bg-navy px-2.5 py-1 text-xs font-medium text-white hover:opacity-90"
+                      : "flex items-center gap-1.5 rounded-lg bg-navy px-2.5 py-1 text-xs font-medium text-white hover:bg-navy-tua"
                   }
                   title={
                     berjalan
@@ -278,7 +278,7 @@ export function BarisTugas({
               <button
                 type="submit"
                 disabled={sedang}
-                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy-tua disabled:opacity-60"
               >
                 {sedang ? "Menyimpan…" : "Simpan perubahan"}
               </button>
