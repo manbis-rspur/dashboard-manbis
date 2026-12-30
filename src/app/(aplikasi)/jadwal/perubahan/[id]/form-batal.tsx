@@ -39,7 +39,7 @@ export function FormBatal({ perubahanId }: { perubahanId: number }) {
             value={alasan}
             onChange={(e) => setAlasan(e.target.value)}
             placeholder="mis. kabar keliru, dokter tetap praktik"
-            className="w-full rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau"
+            className="w-full rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy"
           />
           <span className="text-xs text-tinta-3">
             Alasan ini ikut tampil di teks pembatalan untuk grup.

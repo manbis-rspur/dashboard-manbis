@@ -21,7 +21,7 @@ const NAMA_AKSI: Record<string, string> = {
 };
 
 const WARNA: Record<string, string> = {
-  insert: "bg-hijau/10 text-hijau",
+  insert: "bg-navy/10 text-navy",
   update: "bg-biru/10 text-biru",
   delete: "bg-merah/10 text-merah",
   batal: "bg-merah/10 text-merah",

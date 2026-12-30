@@ -1,33 +1,86 @@
 @import "tailwindcss";
 
 @theme {
-  --color-kertas: #f4f6f3;
-  --color-permukaan: #ffffff;
-  --color-permukaan-2: #ebefea;
-  --color-tinta: #151c19;
-  --color-tinta-2: #3d4842;
-  --color-tinta-3: #5f6b64;
-  --color-garis: #dae0da;
-  --color-hijau: #1b6156;
-  --color-hijau-muda: #dce9e5;
-  --color-oker: #7e5615;
-  --color-merah: #8c3a34;
+  /* ----------------------------------------------------------------
+     Palet: kertas putih, elemen navy.
 
-  /* Biru untuk penanda "Pengganti" di Jadwal Dokter. Nadanya
-     sengaja disamakan dengan hijau dan merah bata di atas --
-     sama-sama teredam -- supaya tidak ada satu penanda pun yang
-     berteriak lebih keras dari yang lain di satu baris jadwal. */
-  --color-biru: #2a4f7c;
-  --color-biru-muda: #dee7f1;
+     Navy-nya diambil dari warna rumah sakit (#014b8c) lalu disusun
+     jadi tiga kedalaman. Satu nada saja membuat semua hal tampak
+     sama penting -- tombol utama, judul, dan garis tipis berteriak
+     sekeras-kerasnya bersamaan. Tiga kedalaman memberi hierarki
+     tanpa menambah satu pun warna baru.
+     ---------------------------------------------------------------- */
+  --color-navy: #014b8c;
+  --color-navy-tua: #04294d;
+  --color-navy-muda: #e8f0f8;
+
+  /* Latar halaman putih bersih. Kartu juga putih -- pemisahnya garis
+     rambut dan bayangan berlapis, bukan beda warna. Itu yang membuat
+     halaman terasa lapang; latar abu-abu membuat kartu putih tampak
+     seperti tambalan. */
+  --color-kertas: #ffffff;
+  --color-permukaan: #ffffff;
+  --color-permukaan-2: #f4f7fb;
+
+  /* Tinta bernada navy, bukan hitam netral. Hitam murni di atas putih
+     terasa keras dan murah; sedikit biru membuatnya menyatu dengan
+     elemen navy di sekitarnya. */
+  --color-tinta: #0d1b2a;
+  --color-tinta-2: #3b4a5a;
+  /* #5b6b7c, bukan yang lebih terang: kontrasnya 5,5 banding 1 di
+     atas putih. Nada yang lebih muda sempat dipakai dan jatuh ke 4,4
+     -- di bawah ambang 4,5 yang lazim dipakai, padahal token ini
+     menanggung hampir semua tulisan sekunder di dashboard. */
+  --color-tinta-3: #5b6b7c;
+
+  /* Dua ketebalan garis. Yang tipis untuk memisahkan baris di dalam
+     satu kartu, yang tegas untuk tepi kartu dan kepala tabel. */
+  --color-garis: #e4eaf1;
+  --color-garis-tegas: #cfdae6;
+
+  /* Warna keadaan. Nadanya sengaja diredam sejajar navy supaya tidak
+     ada satu penanda pun yang lebih nyaring dari yang lain dalam satu
+     baris tabel. */
+  --color-hijau: #1f6b4f;
+  --color-hijau-muda: #e3f1ea;
+  --color-oker: #8a5b12;
+  --color-merah: #9b332c;
+
+  /* Biru penanda "Pengganti" di Jadwal Dokter. Dibuat lebih terang
+     dan lebih hidup daripada navy, sebab keduanya kini muncul
+     berdampingan dan harus bisa dibedakan sekilas. */
+  --color-biru: #1d6fa5;
+  --color-biru-muda: #e2f1fa;
 
   --font-sans: var(--font-plex-sans), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  /* Bayangan tipis. Rumah sakit bukan tempat yang pantas dihias
-     bayangan tebal — cukup untuk memisahkan kartu dari latar, tidak
-     sampai terlihat melayang. */
-  --shadow-lembut: 0 1px 2px rgb(21 28 25 / 0.04), 0 1px 3px rgb(21 28 25 / 0.05);
-  --shadow-angkat: 0 2px 4px rgb(21 28 25 / 0.05), 0 8px 20px rgb(21 28 25 / 0.07);
+  /* Bayangan berlapis, bukan satu lapis pekat. Dua lapis -- satu
+     rapat untuk ketajaman tepi, satu lebar dan sangat tipis untuk
+     kedalaman -- itulah yang membedakan kartu yang terasa mahal dari
+     kartu yang terasa ditempel. Tetap tipis: rumah sakit bukan tempat
+     yang pantas dihias bayangan tebal. */
+  --shadow-lembut: 0 1px 2px rgb(13 27 42 / 0.04), 0 1px 3px rgb(13 27 42 / 0.05);
+  --shadow-angkat: 0 2px 4px rgb(13 27 42 / 0.04), 0 12px 28px rgb(13 27 42 / 0.08);
+
+  /* Lengkung yang agak besar terasa lebih tenang dan mahal daripada
+     sudut 4px yang biasa dipakai alat administrasi. */
+  --radius-kartu: 14px;
+}
+
+/* ------------------------------------------------------------------
+   Gerak.
+
+   Satu lengkung percepatan dipakai di mana-mana: cepat di awal, lalu
+   mendarat pelan. Gerak yang melambat di ujung terbaca sebagai benda
+   yang punya bobot -- itu yang membuat sebuah antarmuka terasa mahal,
+   bukan durasinya yang panjang. Durasinya justru pendek; yang lambat
+   terasa seperti menunggu, bukan seperti mewah.
+------------------------------------------------------------------ */
+:root {
+  --gerak: cubic-bezier(0.22, 1, 0.36, 1);
+  --gerak-cepat: 0.18s;
+  --gerak-sedang: 0.28s;
 }
 
 body {
@@ -64,7 +117,7 @@ body {
 }
 
 .ditekan {
-  --warna-kedip: color-mix(in srgb, var(--color-hijau) 30%, transparent);
+  --warna-kedip: color-mix(in srgb, var(--color-navy) 28%, transparent);
   animation: kedip-tekan 0.3s ease-out;
 }
 
@@ -72,8 +125,11 @@ button,
 [role="button"],
 a,
 summary {
-  transition: background-color 0.15s ease, border-color 0.15s ease,
-    color 0.15s ease, opacity 0.15s ease;
+  transition: background-color var(--gerak-cepat) var(--gerak),
+    border-color var(--gerak-cepat) var(--gerak),
+    color var(--gerak-cepat) var(--gerak),
+    box-shadow var(--gerak-cepat) var(--gerak),
+    opacity var(--gerak-cepat) var(--gerak);
 }
 
 button:disabled,
@@ -84,7 +140,7 @@ button:disabled,
 /* Bingkai fokus yang sama di mana-mana, supaya yang menyusuri
    halaman pakai papan ketik selalu tahu sedang di mana. */
 :focus-visible {
-  outline: 2px solid var(--color-hijau);
+  outline: 2px solid var(--color-navy);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -111,12 +167,47 @@ button:disabled,
   animation: masuk-halus 0.18s ease-out both;
 }
 
+/* ------------------------------------------------------------------
+   Halaman yang masuk.
+
+   Isi halaman naik sedikit sambil memudar masuk. Jaraknya cuma 6px
+   dan waktunya 0,28 detik -- cukup untuk memberi tahu mata bahwa
+   halamannya memang berganti, tidak cukup lama untuk terasa sebagai
+   penundaan. Yang menyeret perhatian justru animasi yang panjang.
+------------------------------------------------------------------ */
+@keyframes naik-masuk {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.masuk-halaman {
+  animation: naik-masuk var(--gerak-sedang) var(--gerak) both;
+}
+
+/* Daftar yang masuk berurutan. Jeda antarbarisnya sangat pendek --
+   40 milidetik -- dan berhenti setelah baris kedelapan. Tanpa batas
+   itu, tabel berisi lima puluh baris membuat orang menunggu dua
+   detik penuh sebelum bisa membaca baris terakhir. */
+.berurutan > * {
+  animation: naik-masuk var(--gerak-sedang) var(--gerak) both;
+}
+.berurutan > *:nth-child(1) { animation-delay: 0ms; }
+.berurutan > *:nth-child(2) { animation-delay: 40ms; }
+.berurutan > *:nth-child(3) { animation-delay: 80ms; }
+.berurutan > *:nth-child(4) { animation-delay: 120ms; }
+.berurutan > *:nth-child(5) { animation-delay: 160ms; }
+.berurutan > *:nth-child(6) { animation-delay: 200ms; }
+.berurutan > *:nth-child(7) { animation-delay: 240ms; }
+.berurutan > *:nth-child(n + 8) { animation-delay: 280ms; }
+
 /* Sebagian orang pusing melihat gerakan. Hormati setelan itu:
    tanda tekan tetap ada, tapi lewat warna, bukan gerak. */
 @media (prefers-reduced-motion: reduce) {
   .ditekan,
   .denyut,
-  .masuk-halus {
+  .masuk-halus,
+  .masuk-halaman,
+  .berurutan > * {
     animation: none;
   }
   .ditekan {

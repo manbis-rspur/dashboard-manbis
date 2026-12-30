@@ -17,7 +17,7 @@ import { geserTanggal } from "@/lib/jadwal";
 type Poli = { id: number; nama: string };
 
 const gaya =
-  "rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda";
+  "rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda";
 
 const tombol =
   "rounded border border-garis bg-permukaan px-3 py-2 text-sm hover:bg-permukaan-2";
@@ -89,7 +89,7 @@ export function KendaliJadwal({
         <button
           type="button"
           onClick={() => pindah({ tgl: hariIni })}
-          className={`${tombol} ${tgl === hariIni ? "border-hijau text-hijau" : ""}`}
+          className={`${tombol} ${tgl === hariIni ? "border-navy text-navy" : ""}`}
         >
           Hari ini
         </button>

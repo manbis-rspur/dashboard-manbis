@@ -69,7 +69,7 @@ export default async function HalamanKomplain() {
         </div>
         <Link prefetch={false}
           href="/komplain/baru"
-          className="rounded-lg bg-hijau px-4 py-2.5 text-sm font-medium text-white hover:opacity-90"
+          className="rounded-lg bg-navy px-4 py-2.5 text-sm font-medium text-white hover:opacity-90"
         >
           Catat komplain
         </Link>

@@ -40,7 +40,7 @@ function warnaGrading(grading: string | null) {
 }
 
 const gayaSaring =
-  "rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda";
+  "rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda";
 
 export function DaftarKomplain({ baris }: { baris: BarisKomplain[] }) {
   const [cari, setCari] = useState("");
@@ -176,7 +176,7 @@ export function DaftarKomplain({ baris }: { baris: BarisKomplain[] }) {
                       className={
                         b.status === "Selesai"
                           ? "rounded border border-garis px-3 py-1.5 text-xs font-medium text-tinta-2 hover:bg-permukaan-2"
-                          : "rounded bg-hijau px-3 py-1.5 text-xs font-medium text-white hover:opacity-90"
+                          : "rounded bg-navy px-3 py-1.5 text-xs font-medium text-white hover:opacity-90"
                       }
                     >
                       {b.status === "Selesai" ? "Lihat" : "Tindak lanjut"}

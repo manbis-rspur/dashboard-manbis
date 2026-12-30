@@ -7,7 +7,7 @@ import { komplainAwal } from "@/lib/hasil";
 import { HASIL, STATUS, GRADING, KEPUASAN, KOMITE } from "@/lib/komplain-pilihan";
 
 const gaya =
-  "rounded border border-garis bg-permukaan px-3 py-2 outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda disabled:bg-permukaan-2 disabled:text-tinta-3";
+  "rounded border border-garis bg-permukaan px-3 py-2 outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda disabled:bg-permukaan-2 disabled:text-tinta-3";
 
 export type NilaiAwal = {
   id: number;
@@ -205,13 +205,13 @@ export function FormTindakLanjut({ awal }: { awal: NilaiAwal }) {
         </p>
       )}
       {hasil.kode && !hasil.pesan && (
-        <p className="text-sm text-hijau">Tindak lanjut tersimpan.</p>
+        <p className="text-sm text-navy">Tindak lanjut tersimpan.</p>
       )}
 
       <button
         type="submit"
         disabled={sedang}
-        className="w-fit rounded-lg bg-hijau px-5 py-2.5 font-medium text-white hover:opacity-90 disabled:opacity-60"
+        className="w-fit rounded-lg bg-navy px-5 py-2.5 font-medium text-white hover:opacity-90 disabled:opacity-60"
       >
         {sedang ? "Menyimpan…" : "Simpan tindak lanjut"}
       </button>

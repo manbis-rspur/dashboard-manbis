@@ -7,7 +7,7 @@ import { kirimUjiTelegram, simpanTelegram } from "@/lib/profil-actions";
 const awal = { ok: false, pesan: "" };
 
 const gaya =
-  "rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda";
+  "rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda";
 
 /**
  * Menyambungkan Telegram untuk pengingat tugas tiap pagi.
@@ -39,7 +39,7 @@ export function FormTelegram({ chatIdAwal }: { chatIdAwal: string | null }) {
           <button
             type="submit"
             disabled={sedang}
-            className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
           >
             {sedang ? "Menyimpan…" : tersambung ? "Ganti" : "Sambungkan"}
           </button>
@@ -63,12 +63,12 @@ export function FormTelegram({ chatIdAwal }: { chatIdAwal: string | null }) {
         </div>
 
         {hasil.pesan && (
-          <p className={`text-sm ${hasil.ok ? "text-hijau" : "text-merah"}`}>
+          <p className={`text-sm ${hasil.ok ? "text-navy" : "text-merah"}`}>
             {hasil.pesan}
           </p>
         )}
         {uji && (
-          <p className={`text-sm ${uji.ok ? "text-hijau" : "text-merah"}`}>
+          <p className={`text-sm ${uji.ok ? "text-navy" : "text-merah"}`}>
             {uji.pesan}
           </p>
         )}

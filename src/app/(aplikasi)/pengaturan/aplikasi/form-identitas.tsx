@@ -4,11 +4,9 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { kecilkanLogo, kecilkanKop } from "@/lib/kecilkan-logo";
-import { warnaDariGambar, jadikanTerbaca, kontrasDenganPutih } from "@/lib/warna";
 import { simpanIdentitas, hapusKop } from "@/lib/identitas-actions";
 
 const MAKS_ASLI = 10 * 1024 * 1024;
-const BAWAAN = "#1b6156";
 
 export function FormIdentitas({
   logoAwal,
@@ -27,8 +25,6 @@ export function FormIdentitas({
   const [kop, setKop] = useState(kopAwal);
 
   const [logo, setLogo] = useState(logoAwal);
-  const [warna, setWarna] = useState(warnaAwal ?? BAWAAN);
-  const [usulan, setUsulan] = useState<string[]>([]);
   const [alamat, setAlamat] = useState(alamatAwal ?? "");
   const [pesan, setPesan] = useState<string | null>(null);
   const [galat, setGalat] = useState<string | null>(null);
@@ -46,14 +42,6 @@ export function FormIdentitas({
     setSibuk(true);
     try {
       const kecil = await kecilkanLogo(berkas);
-
-      // Warna dicari dari logo yang sudah diperkecil, lalu tiap
-      // usulan digelapkan seperlunya supaya tulisan putih di
-      // atasnya tetap terbaca.
-      const mentah = await warnaDariGambar(kecil);
-      const rapi = [...new Set(mentah.map(jadikanTerbaca))];
-      setUsulan(rapi);
-
       const db = createClient();
       const jalur = `logo/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.png`;
 
@@ -70,16 +58,12 @@ export function FormIdentitas({
       const { data } = db.storage.from("publik").getPublicUrl(jalur);
       setLogo(data.publicUrl);
 
-      const warnaBaru = rapi[0] ?? warna;
-      setWarna(warnaBaru);
-
-      const h = await simpanIdentitas(data.publicUrl, warnaBaru);
+      // Warna aplikasi tidak lagi ikut berubah mengikuti logo:
+      // paletnya sekarang tetap. Nilai lamanya diteruskan apa adanya
+      // supaya tidak terhapus dari basis data.
+      const h = await simpanIdentitas(data.publicUrl, warnaAwal);
       if (h.ok) {
-        setPesan(
-          rapi.length > 1
-            ? "Logo tersimpan. Warnanya sudah diambil dari logo — pilih yang lain di bawah kalau kurang cocok."
-            : "Logo tersimpan.",
-        );
+        setPesan("Logo tersimpan.");
         router.refresh();
       } else {
         setGalat(h.pesan);
@@ -90,22 +74,6 @@ export function FormIdentitas({
       setSibuk(false);
       if (berkasRef.current) berkasRef.current.value = "";
     }
-  }
-
-  async function pakaiWarna(pilihan: string) {
-    setSibuk(true);
-    setGalat(null);
-    setPesan(null);
-    setWarna(pilihan);
-
-    const h = await simpanIdentitas(logo, pilihan);
-    if (h.ok) {
-      setPesan("Warna aplikasi sudah diganti.");
-      router.refresh();
-    } else {
-      setGalat(h.pesan);
-    }
-    setSibuk(false);
   }
 
   async function pilihKop(berkas: File) {
@@ -134,7 +102,7 @@ export function FormIdentitas({
       }
 
       const { data } = db.storage.from("publik").getPublicUrl(jalur);
-      const h = await simpanIdentitas(logo, warna, alamat, data.publicUrl);
+      const h = await simpanIdentitas(logo, warnaAwal, alamat, data.publicUrl);
 
       if (h.ok) {
         setKop(data.publicUrl);
@@ -169,10 +137,9 @@ export function FormIdentitas({
 
   async function buangLogo() {
     setSibuk(true);
-    const h = await simpanIdentitas(null, warna);
+    const h = await simpanIdentitas(null, warnaAwal);
     if (h.ok) {
       setLogo(null);
-      setUsulan([]);
       setPesan("Logo dihapus.");
       router.refresh();
     } else {
@@ -180,8 +147,6 @@ export function FormIdentitas({
     }
     setSibuk(false);
   }
-
-  const daftarWarna = [...new Set([...usulan, warna, BAWAAN])];
 
   return (
     <div className="flex flex-col gap-8">
@@ -206,7 +171,7 @@ export function FormIdentitas({
                 type="button"
                 disabled={sibuk}
                 onClick={() => berkasRef.current?.click()}
-                className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
               >
                 {sibuk ? "Memproses…" : logo ? "Ganti logo" : "Unggah logo"}
               </button>
@@ -242,45 +207,6 @@ export function FormIdentitas({
       <section className="flex flex-col gap-4 border-t border-garis pt-8">
         <div>
           <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-tinta-3">
-            Warna aplikasi
-          </h2>
-          <p className="mt-1 text-sm text-tinta-2">
-            {usulan.length > 0
-              ? "Warna di bawah diambil dari logo yang baru diunggah. Semuanya sudah disesuaikan supaya tulisan putih di atasnya tetap terbaca."
-              : "Unggah logo untuk mendapat usulan warna, atau pakai warna bawaan."}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {daftarWarna.map((w) => (
-            <button
-              key={w}
-              type="button"
-              disabled={sibuk}
-              onClick={() => pakaiWarna(w)}
-              style={{ background: w }}
-              className={`flex h-16 w-24 flex-col items-center justify-center rounded text-[0.7rem] font-medium text-white transition disabled:opacity-60 ${
-                w === warna ? "ring-2 ring-tinta ring-offset-2" : ""
-              }`}
-              aria-label={`Pakai warna ${w}`}
-            >
-              <span className="font-mono">{w}</span>
-              {w === warna && <span className="mt-0.5">terpakai</span>}
-              {w === BAWAAN && w !== warna && <span className="mt-0.5">bawaan</span>}
-            </button>
-          ))}
-        </div>
-
-        <p className="text-xs text-tinta-3">
-          Kontras warna terpilih dengan tulisan putih:{" "}
-          {kontrasDenganPutih(warna).toFixed(1)} banding 1 — ambang yang lazim
-          dipakai adalah 4,5.
-        </p>
-      </section>
-
-      <section className="flex flex-col gap-4 border-t border-garis pt-8">
-        <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-tinta-3">
             Kop surat untuk dokumen cetak
           </h2>
           <p className="mt-1 text-sm text-tinta-2">
@@ -307,7 +233,7 @@ export function FormIdentitas({
             type="button"
             disabled={sibuk}
             onClick={() => kopRef.current?.click()}
-            className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
           >
             {sibuk ? "Memproses…" : kop ? "Ganti kop surat" : "Unggah kop surat"}
           </button>
@@ -356,7 +282,7 @@ export function FormIdentitas({
           onChange={(e) => setAlamat(e.target.value)}
           rows={4}
           placeholder={"Jalan ...\nKecamatan ..., Kota ...\nTelp ... · Email ..."}
-          className="w-full rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda"
+          className="w-full rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda"
         />
 
         <button
@@ -366,7 +292,7 @@ export function FormIdentitas({
             setSibuk(true);
             setGalat(null);
             setPesan(null);
-            const h = await simpanIdentitas(logo, warna, alamat);
+            const h = await simpanIdentitas(logo, warnaAwal, alamat);
             if (h.ok) {
               setPesan("Alamat kop tersimpan.");
               router.refresh();
@@ -375,13 +301,13 @@ export function FormIdentitas({
             }
             setSibuk(false);
           }}
-          className="w-fit rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+          className="w-fit rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
         >
           Simpan alamat
         </button>
       </section>
 
-      {pesan && <p className="text-sm text-hijau">{pesan}</p>}
+      {pesan && <p className="text-sm text-navy">{pesan}</p>}
       {galat && <p className="text-sm text-merah">{galat}</p>}
     </div>
   );

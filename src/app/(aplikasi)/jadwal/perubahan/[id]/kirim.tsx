@@ -37,7 +37,7 @@ export function TombolKirim({ teks }: { teks: string }) {
         href={tautanWhatsApp(teks)}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+        className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
       >
         Kirim ke WhatsApp
       </a>

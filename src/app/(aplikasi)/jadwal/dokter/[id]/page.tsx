@@ -218,7 +218,7 @@ export default async function HalamanDokter({
                 <div>
                   <button
                     type="submit"
-                    className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+                    className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
                   >
                     Aktifkan kembali
                   </button>

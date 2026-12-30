@@ -24,7 +24,7 @@ export type BarisPengguna = {
 };
 
 const gayaInput =
-  "rounded border border-garis bg-permukaan px-3 py-2 outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda";
+  "rounded border border-garis bg-permukaan px-3 py-2 outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda";
 
 function FormAkun({ pengguna }: { pengguna: BarisPengguna }) {
   const [hasil, kirim, sedang] = useActionState(buatAkunLogin, hasilAwal);
@@ -51,7 +51,7 @@ function FormAkun({ pengguna }: { pengguna: BarisPengguna }) {
       <button
         type="submit"
         disabled={sedang}
-        className="rounded-lg bg-hijau px-3 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+        className="rounded-lg bg-navy px-3 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
       >
         {sedang ? "Membuat…" : "Buatkan akun"}
       </button>
@@ -155,7 +155,7 @@ export function DaftarPengguna({ daftar }: { daftar: BarisPengguna[] }) {
                           title={m.keterangan}
                           className={`rounded px-3 py-1.5 text-sm font-medium ${
                             punya
-                              ? "bg-hijau-muda text-hijau"
+                              ? "bg-navy-muda text-navy"
                               : "border border-garis text-tinta-3 hover:bg-permukaan-2"
                           }`}
                         >
@@ -186,7 +186,7 @@ export function DaftarPengguna({ daftar }: { daftar: BarisPengguna[] }) {
           <button
             type="button"
             onClick={() => setBukaTambah(true)}
-            className="text-sm font-medium text-hijau hover:underline"
+            className="text-sm font-medium text-navy hover:underline"
           >
             Tambah anggota unit
           </button>
@@ -212,7 +212,7 @@ export function DaftarPengguna({ daftar }: { daftar: BarisPengguna[] }) {
               <button
                 type="submit"
                 disabled={sedangTambah}
-                className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
               >
                 {sedangTambah ? "Menyimpan…" : "Simpan anggota"}
               </button>

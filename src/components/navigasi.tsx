@@ -44,10 +44,14 @@ export default function Navigasi({ menu }: { menu: ButirMenu[] }) {
                buruk: sepuluh pemeriksaan sesi berbarengan. */
             prefetch={false}
             aria-current={aktif ? "page" : undefined}
-            className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium ${
+            /* Butir terpilih diisi navy muda dan tulisannya navy tua,
+               ditambah garis rambut senada supaya tepinya tegas di atas
+               latar putih. Yang lain tetap tenang: tanpa bingkai, cuma
+               berubah warna saat disentuh kursor. */
+            className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium ${
               aktif
-                ? "bg-hijau-muda text-hijau"
-                : "text-tinta-2 hover:bg-permukaan-2"
+                ? "border-navy/15 bg-navy-muda text-navy-tua"
+                : "border-transparent text-tinta-2 hover:bg-permukaan-2 hover:text-tinta"
             }`}
           >
             <Ikon nama={m.ikon} ukuran={16} />

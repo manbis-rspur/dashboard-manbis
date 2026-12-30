@@ -120,7 +120,7 @@ export function KotakDetail({
           <button
             type="button"
             onClick={urungkan}
-            className="font-semibold text-hijau underline underline-offset-2 hover:opacity-80"
+            className="font-semibold text-navy underline underline-offset-2 hover:opacity-80"
           >
             Urungkan
           </button>
@@ -132,7 +132,7 @@ export function KotakDetail({
           type="button"
           onClick={mintaAI}
           disabled={menunggu}
-          className="rounded-lg border border-garis bg-permukaan px-3 py-1.5 text-xs font-medium text-tinta transition hover:border-hijau hover:text-hijau disabled:opacity-60"
+          className="rounded-lg border border-garis bg-permukaan px-3 py-1.5 text-xs font-medium text-tinta transition hover:border-navy hover:text-navy disabled:opacity-60"
         >
           {menunggu ? "Sedang merapikan…" : "Rapikan bahasa dengan AI"}
         </button>
@@ -158,8 +158,8 @@ export function KotakDetail({
                 {nilai}
               </p>
             </div>
-            <div className="rounded-lg border border-hijau bg-permukaan p-2.5">
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-hijau">
+            <div className="rounded-lg border border-navy bg-permukaan p-2.5">
+              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-navy">
                 Usulan bahasa baku
               </p>
               <p className="whitespace-pre-wrap text-xs leading-relaxed text-tinta">
@@ -172,7 +172,7 @@ export function KotakDetail({
             <button
               type="button"
               onClick={terima}
-              className="rounded-lg bg-hijau px-3 py-1.5 text-xs font-medium text-white transition hover:opacity-90"
+              className="rounded-lg bg-navy px-3 py-1.5 text-xs font-medium text-white transition hover:opacity-90"
             >
               Pakai usulan ini
             </button>

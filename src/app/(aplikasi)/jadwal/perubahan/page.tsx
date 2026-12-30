@@ -43,7 +43,7 @@ const LABEL_JENIS: Record<string, string> = {
 
 const LABEL_FASE: Record<Fase, { teks: string; gaya: string }> = {
   akan: { teks: "Akan datang", gaya: "bg-biru-muda text-biru" },
-  berlaku: { teks: "Berlaku", gaya: "bg-hijau-muda text-hijau" },
+  berlaku: { teks: "Berlaku", gaya: "bg-navy-muda text-navy" },
   selesai: { teks: "Selesai", gaya: "bg-permukaan-2 text-tinta-3" },
 };
 
@@ -221,7 +221,7 @@ export default async function HalamanDaftarPerubahan({
         {bolehUbah && (
           <Link
             href="/jadwal/perubahan/baru"
-            className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
           >
             Catat perubahan
           </Link>
@@ -389,7 +389,7 @@ function KotakSisa({
 }) {
   if (jumlah === 0) {
     return (
-      <p className="rounded-xl border border-garis bg-hijau-muda/40 px-4 py-3 text-sm text-hijau">
+      <p className="rounded-xl border border-garis bg-navy-muda/40 px-4 py-3 text-sm text-navy">
         {kosong}
       </p>
     );

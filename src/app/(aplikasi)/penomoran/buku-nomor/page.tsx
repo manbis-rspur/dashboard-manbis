@@ -94,7 +94,7 @@ export default async function HalamanBukuNomor({
 
   const gayaTab = (aktif: boolean) =>
     `rounded-lg px-3 py-1.5 text-sm font-medium ${
-      aktif ? "bg-hijau-muda text-hijau" : "text-tinta-2 hover:bg-permukaan-2"
+      aktif ? "bg-navy-muda text-navy" : "text-tinta-2 hover:bg-permukaan-2"
     }`;
 
   return (

@@ -6,7 +6,7 @@ import { hasilAwal } from "@/lib/hasil";
 import { HARI_ISO } from "@/lib/jadwal";
 
 const gayaInput =
-  "rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda";
+  "rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda";
 
 /**
  * Menambah sesi praktik, beberapa hari sekaligus.
@@ -179,7 +179,7 @@ export function FormSesi({
         </p>
       )}
       {hasil.berhasil && (
-        <p className="rounded border border-hijau/30 bg-hijau-muda/50 px-3 py-2 text-sm text-hijau">
+        <p className="rounded border border-hijau/30 bg-hijau-muda/60 px-3 py-2 text-sm text-hijau">
           {hasil.berhasil}
         </p>
       )}
@@ -188,7 +188,7 @@ export function FormSesi({
         <button
           type="submit"
           disabled={sedang}
-          className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+          className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
         >
           {sedang ? "Menyimpan…" : "Tambah sesi"}
         </button>
