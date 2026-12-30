@@ -28,7 +28,7 @@ import {
 } from "@/lib/tugas";
 
 const gaya =
-  "rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda";
+  "rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda";
 
 /**
  * Satu baris tugas.
@@ -93,7 +93,7 @@ export function BarisTugas({
                   : sebutTenggat(t.tenggat, hariIni)}
               </span>
               {sudahHariIni && (
-                <span className="rounded-full bg-hijau-muda px-2 py-0.5 font-medium text-hijau">
+                <span className="rounded-full bg-navy-muda px-2 py-0.5 font-medium text-navy">
                   sudah hari ini
                 </span>
               )}
@@ -122,7 +122,7 @@ export function BarisTugas({
                 className={
                   sudahHariIni
                     ? "rounded-lg border border-garis px-2.5 py-1 text-xs font-medium text-tinta-3 hover:bg-permukaan-2"
-                    : "flex items-center gap-1.5 rounded-lg bg-hijau px-2.5 py-1 text-xs font-medium text-white hover:opacity-90"
+                    : "flex items-center gap-1.5 rounded-lg bg-navy px-2.5 py-1 text-xs font-medium text-white hover:opacity-90"
                 }
               >
                 {sudahHariIni ? "Batalkan tanda" : "Sudah hari ini"}
@@ -152,7 +152,7 @@ export function BarisTugas({
                   className={
                     berjalan
                       ? "flex items-center gap-1.5 rounded-lg border border-garis px-2.5 py-1 text-xs font-medium text-tinta-2 hover:bg-permukaan-2"
-                      : "flex items-center gap-1.5 rounded-lg bg-hijau px-2.5 py-1 text-xs font-medium text-white hover:opacity-90"
+                      : "flex items-center gap-1.5 rounded-lg bg-navy px-2.5 py-1 text-xs font-medium text-white hover:opacity-90"
                   }
                   title={
                     berjalan
@@ -278,7 +278,7 @@ export function BarisTugas({
               <button
                 type="submit"
                 disabled={sedang}
-                className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
               >
                 {sedang ? "Menyimpan…" : "Simpan perubahan"}
               </button>

@@ -62,7 +62,7 @@ export default async function HalamanDokumen({ params }: PageProps<"/publikasi/[
           {pengunggah && ` oleh ${pengunggah.nama}`}
         </p>
         {d.diubah_pada && penyunting && (
-          <p className="mt-0.5 text-sm text-hijau">
+          <p className="mt-0.5 text-sm text-navy">
             Terakhir disunting {waktu.format(new Date(d.diubah_pada))} oleh{" "}
             {penyunting.nama}
           </p>
@@ -81,7 +81,7 @@ export default async function HalamanDokumen({ params }: PageProps<"/publikasi/[
           </p>
           <a
             href={`/publikasi/${d.id}/berkas`}
-            className="mt-4 inline-block rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="mt-4 inline-block rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
           >
             Unduh versi terakhir
           </a>

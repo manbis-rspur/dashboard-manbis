@@ -21,7 +21,7 @@ export function FormMasuk({ lanjut }: { lanjut: string }) {
           type="email"
           autoComplete="username"
           required
-          className="rounded-lg border border-garis bg-kertas px-3 py-2 outline-none focus:border-hijau focus:bg-permukaan focus:ring-2 focus:ring-hijau-muda"
+          className="rounded-lg border border-garis bg-kertas px-3 py-2 outline-none focus:border-navy focus:bg-permukaan focus:ring-2 focus:ring-navy-muda"
         />
       </label>
 
@@ -34,7 +34,7 @@ export function FormMasuk({ lanjut }: { lanjut: string }) {
           type="password"
           autoComplete="current-password"
           required
-          className="rounded-lg border border-garis bg-kertas px-3 py-2 outline-none focus:border-hijau focus:bg-permukaan focus:ring-2 focus:ring-hijau-muda"
+          className="rounded-lg border border-garis bg-kertas px-3 py-2 outline-none focus:border-navy focus:bg-permukaan focus:ring-2 focus:ring-navy-muda"
         />
       </label>
 
@@ -47,7 +47,7 @@ export function FormMasuk({ lanjut }: { lanjut: string }) {
       <button
         type="submit"
         disabled={sedang}
-        className="mt-1 rounded-lg bg-hijau px-4 py-2.5 font-medium text-white shadow-lembut transition hover:opacity-90 disabled:opacity-60"
+        className="mt-1 rounded-lg bg-navy px-4 py-2.5 font-medium text-white shadow-lembut transition hover:opacity-90 disabled:opacity-60"
       >
         {sedang ? "Sedang masuk…" : "Masuk"}
       </button>

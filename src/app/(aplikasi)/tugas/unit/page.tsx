@@ -251,7 +251,7 @@ export default async function PapanTugasUnit() {
                               href={l.tautan ?? "#"}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-hijau hover:underline"
+                              className="text-navy hover:underline"
                             >
                               {l.judul || "tautan hasil"}
                             </a>
@@ -259,7 +259,7 @@ export default async function PapanTugasUnit() {
                             <a
                               key={l.id}
                               href={`/tugas/lampiran/${l.id}`}
-                              className="text-hijau hover:underline"
+                              className="text-navy hover:underline"
                             >
                               {l.judul || l.berkas_nama}
                             </a>

@@ -33,7 +33,7 @@ export function Penyunting({ id, isiAwal }: { id: number; isiAwal: string }) {
             onChange={(e) => setIsi(e.target.value)}
             rows={26}
             spellCheck
-            className="w-full rounded-lg border border-garis bg-permukaan px-3 py-2 font-mono text-xs leading-relaxed outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda"
+            className="w-full rounded-lg border border-garis bg-permukaan px-3 py-2 font-mono text-xs leading-relaxed outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda"
           />
         </label>
 
@@ -56,7 +56,7 @@ export function Penyunting({ id, isiAwal }: { id: number; isiAwal: string }) {
         <input
           name="catatan"
           placeholder="Misalnya: tanggal pekan ketiga diperbaiki, judul dipersingkat"
-          className="rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda"
+          className="rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda"
         />
       </label>
 
@@ -71,7 +71,7 @@ export function Penyunting({ id, isiAwal }: { id: number; isiAwal: string }) {
         <button
           type="submit"
           disabled={sedang || !berubah}
-          className="rounded-lg bg-hijau px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+          className="rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
         >
           {sedang ? "Menyimpan…" : "Simpan suntingan"}
         </button>

@@ -99,7 +99,7 @@ export default async function HalamanDataDokter({
         {bolehUbah && (
           <Link
             href="/jadwal/dokter/baru"
-            className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
           >
             Tambah dokter
           </Link>
@@ -113,7 +113,7 @@ export default async function HalamanDataDokter({
           href={tautanTab(false)}
           className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
             !lihatNonaktif
-              ? "bg-hijau-muda text-hijau"
+              ? "bg-navy-muda text-navy"
               : "text-tinta-3 hover:bg-permukaan-2"
           }`}
         >
@@ -123,7 +123,7 @@ export default async function HalamanDataDokter({
           href={tautanTab(true)}
           className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
             lihatNonaktif
-              ? "bg-hijau-muda text-hijau"
+              ? "bg-navy-muda text-navy"
               : "text-tinta-3 hover:bg-permukaan-2"
           }`}
         >
@@ -138,7 +138,7 @@ export default async function HalamanDataDokter({
             defaultValue={cari}
             placeholder="Cari nama dokter"
             aria-label="Cari nama dokter"
-            className="rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda"
+            className="rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda"
           />
           <button
             type="submit"
@@ -174,13 +174,13 @@ export default async function HalamanDataDokter({
             <Link
               key={d.id}
               href={`/jadwal/dokter/${d.id}`}
-              className="rounded-xl border border-garis bg-permukaan px-4 py-3 shadow-lembut hover:border-hijau"
+              className="rounded-xl border border-garis bg-permukaan px-4 py-3 shadow-lembut hover:border-navy"
             >
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{d.nama}</span>
 
                 {masihBaru(d.tanggal_mulai_praktik, kini) && (
-                  <span className="rounded bg-hijau-muda px-1.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-hijau">
+                  <span className="rounded bg-navy-muda px-1.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-navy">
                     Baru
                   </span>
                 )}

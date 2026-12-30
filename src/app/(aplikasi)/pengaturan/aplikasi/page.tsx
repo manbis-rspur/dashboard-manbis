@@ -10,7 +10,7 @@ export default async function HalamanIdentitas() {
     <div className="max-w-2xl">
       <h1 className="text-2xl font-semibold tracking-tight">Identitas Aplikasi</h1>
       <p className="mt-1 mb-8 text-tinta-2">
-        Logo dan warna yang dipakai di seluruh halaman, termasuk halaman masuk.
+        Logo dan kop surat yang dipakai di seluruh halaman, termasuk halaman masuk.
       </p>
 
       <FormIdentitas

@@ -314,7 +314,7 @@ export default async function HalamanRekap({ searchParams }: PageProps<"/rekap">
             </p>
             <ol className="flex flex-col gap-2">
               {selesaiBulanIni.map((t) => (
-                <li key={t.id} className="border-l-2 border-hijau pl-3 text-sm">
+                <li key={t.id} className="border-l-2 border-navy pl-3 text-sm">
                   {t.judul}
                   {t.catatan_hasil && (
                     <span className="block text-xs text-tinta-3">{t.catatan_hasil}</span>

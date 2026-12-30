@@ -25,7 +25,7 @@ export function FormTemplate() {
       </label>
 
       {hasil.pesan && (
-        <p className={`text-sm ${hasil.ok ? "text-hijau" : "text-merah"}`}>
+        <p className={`text-sm ${hasil.ok ? "text-navy" : "text-merah"}`}>
           {hasil.pesan}
         </p>
       )}
@@ -33,7 +33,7 @@ export function FormTemplate() {
       <button
         type="submit"
         disabled={sedang}
-        className="w-fit rounded-lg bg-hijau px-4 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+        className="w-fit rounded-lg bg-navy px-4 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
       >
         {sedang ? "Menyimpan…" : "Simpan template"}
       </button>

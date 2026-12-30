@@ -34,7 +34,7 @@ export function SaringanPerubahan({
   }
 
   const gaya =
-    "rounded border border-garis bg-permukaan px-2.5 py-1.5 text-sm outline-none focus:border-hijau";
+    "rounded border border-garis bg-permukaan px-2.5 py-1.5 text-sm outline-none focus:border-navy";
   const adaSaringan = status !== "aktif" || jenis || fase || poli;
 
   return (

@@ -36,7 +36,7 @@ export type SesiRingkas = {
 export type DokterRingkas = { id: number; nama: string };
 
 const gayaInput =
-  "w-full rounded border border-garis bg-permukaan px-3 py-2 outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda";
+  "w-full rounded border border-garis bg-permukaan px-3 py-2 outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda";
 
 function Bagian({ judul, anak }: { judul: string; anak: React.ReactNode }) {
   return (
@@ -68,7 +68,7 @@ function Pilihan({
   return (
     <label
       className={`flex cursor-pointer items-start gap-2 rounded-lg border px-3 py-2.5 ${
-        aktif ? "border-hijau bg-hijau-muda/40" : "border-garis hover:bg-permukaan-2"
+        aktif ? "border-navy bg-navy-muda/40" : "border-garis hover:bg-permukaan-2"
       }`}
     >
       <input
@@ -80,7 +80,7 @@ function Pilihan({
         className="mt-1"
       />
       <span className="text-sm">
-        <span className={aktif ? "font-medium text-hijau" : ""}>{label}</span>
+        <span className={aktif ? "font-medium text-navy" : ""}>{label}</span>
         {keterangan && (
           <span className="block text-xs text-tinta-3">{keterangan}</span>
         )}
@@ -586,7 +586,7 @@ export function FormPerubahan({
         <button
           type="submit"
           disabled={sedang}
-          className="rounded-lg bg-hijau px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+          className="rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
         >
           {sedang ? "Menyimpan…" : "Simpan perubahan"}
         </button>

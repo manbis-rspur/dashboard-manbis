@@ -41,7 +41,7 @@ export function FormAmbil({ daftarJenis }: { daftarJenis: Jenis[] }) {
           <button
             type="button"
             onClick={() => salin(hasil.nomor!)}
-            className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
           >
             {tersalin ? "Tersalin" : "Salin nomor"}
           </button>
@@ -71,7 +71,7 @@ export function FormAmbil({ daftarJenis }: { daftarJenis: Jenis[] }) {
         {daftarJenis.map((j) => (
           <label
             key={j.id}
-            className="flex cursor-pointer items-center gap-3 rounded-lg border border-garis bg-permukaan px-4 py-3 has-checked:border-hijau has-checked:bg-hijau-muda"
+            className="flex cursor-pointer items-center gap-3 rounded-lg border border-garis bg-permukaan px-4 py-3 has-checked:border-navy has-checked:bg-navy-muda"
           >
             <input
               type="radio"
@@ -79,7 +79,7 @@ export function FormAmbil({ daftarJenis }: { daftarJenis: Jenis[] }) {
               value={j.id}
               checked={jenisId === j.id}
               onChange={() => setJenisId(j.id)}
-              className="accent-hijau"
+              className="accent-navy"
             />
             <span className="font-medium">{j.nama}</span>
             {j.berikutnya && (
@@ -99,7 +99,7 @@ export function FormAmbil({ daftarJenis }: { daftarJenis: Jenis[] }) {
           name="perihal"
           required
           placeholder="Permohonan kerja sama layanan"
-          className="rounded-lg border border-garis bg-permukaan px-3 py-2 outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda"
+          className="rounded-lg border border-garis bg-permukaan px-3 py-2 outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda"
         />
       </label>
 
@@ -110,7 +110,7 @@ export function FormAmbil({ daftarJenis }: { daftarJenis: Jenis[] }) {
         <input
           name="ditujukan_kepada"
           placeholder="PT Sumber Sehat"
-          className="rounded-lg border border-garis bg-permukaan px-3 py-2 outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda"
+          className="rounded-lg border border-garis bg-permukaan px-3 py-2 outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda"
         />
       </label>
 
@@ -122,7 +122,7 @@ export function FormAmbil({ daftarJenis }: { daftarJenis: Jenis[] }) {
           name="tanggal_surat"
           type="date"
           defaultValue={new Date().toISOString().slice(0, 10)}
-          className="w-fit rounded-lg border border-garis bg-permukaan px-3 py-2 outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda"
+          className="w-fit rounded-lg border border-garis bg-permukaan px-3 py-2 outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda"
         />
       </label>
 
@@ -136,7 +136,7 @@ export function FormAmbil({ daftarJenis }: { daftarJenis: Jenis[] }) {
         <button
           type="submit"
           disabled={sedang}
-          className="rounded-lg bg-hijau px-5 py-2.5 font-medium text-white transition hover:opacity-90 disabled:opacity-60"
+          className="rounded-lg bg-navy px-5 py-2.5 font-medium text-white transition hover:opacity-90 disabled:opacity-60"
         >
           {sedang ? "Mengambil…" : "Ambil nomor"}
         </button>

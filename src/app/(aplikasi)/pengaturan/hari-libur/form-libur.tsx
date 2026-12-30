@@ -7,7 +7,7 @@ import { hasilAwal } from "@/lib/hasil";
 import { JENIS_LIBUR } from "@/lib/libur";
 
 const gaya =
-  "rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda";
+  "rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda";
 
 export function FormLibur() {
   const [hasil, kirim, sedang] = useActionState(tambahLibur, hasilAwal);
@@ -44,7 +44,7 @@ export function FormLibur() {
         <button
           type="submit"
           disabled={sedang}
-          className="w-fit rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+          className="w-fit rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
         >
           {sedang ? "Menyimpan…" : "Tambahkan"}
         </button>

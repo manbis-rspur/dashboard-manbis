@@ -8,8 +8,8 @@ import { keluar } from "@/lib/auth-actions";
 import { wajibLogin } from "@/lib/auth";
 import { bacaIdentitas } from "@/lib/identitas";
 import { bacaLonceng } from "@/lib/notifikasi";
+import { IsiHalaman } from "@/components/isi-halaman";
 import { bolehAkses, cumaJadwal, punyaIzin } from "@/lib/akses";
-import { gayaWarna } from "@/lib/gaya-warna";
 import { createClient } from "@/lib/supabase/server";
 
 /** Menu milik unit Manajemen Bisnis sendiri. */
@@ -89,17 +89,14 @@ export default async function LayoutAplikasi({ children }: LayoutProps<"/">) {
 
   return (
     <div className="flex min-h-full flex-col">
-      {/* Warna pilihan Koordinator menimpa warna bawaan — termasuk
-          latar, garis, dan warna tulisan, supaya seluruh halaman
-          terasa satu keluarga dengan logonya. */}
-      {identitas.warnaUtama && <style>{gayaWarna(identitas.warnaUtama)}</style>}
-
       <Kedip />
 
-      <header className="sticky top-0 z-40 border-b border-garis bg-permukaan/95 backdrop-blur">
-        {/* Garis warna rumah sakit di bibir atas layar. Tipis saja —
-            penanda milik siapa halaman ini, bukan hiasan. */}
-        <div className="h-[3px] bg-hijau" />
+      <header className="sticky top-0 z-40 border-b border-garis bg-permukaan/85 backdrop-blur-xl">
+        {/* Pita navy di bibir atas layar. Tipis saja — penanda milik
+            siapa halaman ini, bukan hiasan. Gradasinya membuat
+            ujung-ujungnya meredup, jadi tidak terbaca sebagai balok
+            cat yang dipotong oleh tepi layar. */}
+        <div className="h-[3px] bg-gradient-to-r from-navy-tua via-navy to-navy-tua" />
 
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 px-5 py-2.5">
           <Link prefetch={false} href="/" className="mr-auto flex items-center gap-3">
@@ -112,10 +109,10 @@ export default async function LayoutAplikasi({ children }: LayoutProps<"/">) {
               />
             )}
             <span className="block">
-              <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-tinta-3">
+              <span className="block text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-navy/70">
                 {identitas.namaUnit} RSPUR
               </span>
-              <span className="block font-medium">Dashboard Unit</span>
+              <span className="block font-medium tracking-tight">Dashboard Unit</span>
             </span>
           </Link>
 
@@ -140,7 +137,7 @@ export default async function LayoutAplikasi({ children }: LayoutProps<"/">) {
                 type="submit"
                 aria-label="Keluar"
                 title="Keluar"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-garis text-tinta-2 hover:bg-permukaan-2"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-garis text-tinta-3 hover:border-garis-tegas hover:bg-permukaan-2 hover:text-tinta"
               >
                 <Ikon nama="keluar" ukuran={17} />
               </button>
@@ -149,10 +146,10 @@ export default async function LayoutAplikasi({ children }: LayoutProps<"/">) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8">{children}</main>
+      <IsiHalaman>{children}</IsiHalaman>
 
-      <footer className="border-t border-garis px-5 py-4">
-        <p className="mx-auto max-w-6xl text-xs text-tinta-3">
+      <footer className="border-t border-garis px-5 py-5">
+        <p className="mx-auto max-w-6xl text-xs tracking-wide text-tinta-3">
           {identitas.namaUnit} — RS Pertamedika Ummi Rosnati
         </p>
       </footer>

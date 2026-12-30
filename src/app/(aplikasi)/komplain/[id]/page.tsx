@@ -114,7 +114,7 @@ export default async function HalamanDetailKomplain({
         )}
 
         {k.sla_jam !== null && (
-          <p className={`mt-1 text-sm ${k.sla_status === "Breach" ? "text-merah" : "text-hijau"}`}>
+          <p className={`mt-1 text-sm ${k.sla_status === "Breach" ? "text-merah" : "text-navy"}`}>
             Ditanggapi setelah {Number(k.sla_jam)} jam
             {k.sla_status === "Breach"
               ? ` — melewati ambang ${SLA_JAM} jam`
@@ -169,7 +169,7 @@ export default async function HalamanDetailKomplain({
                 {(riwayat ?? []).map((r) => {
                   const oleh = Array.isArray(r.pengguna) ? r.pengguna[0] : r.pengguna;
                   return (
-                    <li key={r.id} className="border-l-2 border-hijau pl-3">
+                    <li key={r.id} className="border-l-2 border-navy pl-3">
                       <p className="text-sm font-medium">{r.aktivitas}</p>
                       <p className="text-xs text-tinta-3">
                         {waktuPanjang.format(new Date(r.pada))}
@@ -224,7 +224,7 @@ export default async function HalamanDetailKomplain({
                 href={`/komplain/${k.id}/cetak`}
                 target="_blank"
                 rel="noopener"
-                className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+                className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
               >
                 Cetak / simpan PDF
               </a>

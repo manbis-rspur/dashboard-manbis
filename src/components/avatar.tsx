@@ -8,7 +8,7 @@
  */
 
 const WARNA = [
-  "bg-hijau-muda text-hijau",
+  "bg-navy-muda text-navy",
   "bg-permukaan-2 text-tinta-2",
   "bg-[#f0e7d4] text-oker",
   "bg-[#dce4ec] text-[#2f4e6b]",

@@ -39,7 +39,7 @@ export function Centang({
       <span
         title={`${judul} — hanya bisa dicentang oleh yang berwenang`}
         className={`inline-block h-4 w-4 rounded border ${
-          selesai ? "border-hijau bg-hijau" : "border-garis bg-permukaan-2"
+          selesai ? "border-navy bg-navy" : "border-garis bg-permukaan-2"
         }`}
       />
     );
@@ -50,7 +50,7 @@ export function Centang({
       <input
         type="checkbox"
         checked={tampak}
-        className={galat ? "accent-merah" : "accent-hijau"}
+        className={galat ? "accent-merah" : "accent-navy"}
         onChange={(e) => {
           const nilai = e.target.checked;
           setGalat(null);

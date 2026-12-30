@@ -38,7 +38,7 @@ export default async function HalamanEkspor() {
         <div>
           <a
             href="/api/jadwal/ekspor"
-            className="inline-block rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="inline-block rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
           >
             Unduh Excel
           </a>

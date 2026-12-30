@@ -35,7 +35,7 @@ export function TabModul({
           href={b.href}
           className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
             aktif === b.kunci
-              ? "bg-hijau-muda text-hijau"
+              ? "bg-navy-muda text-navy"
               : "text-tinta-3 hover:bg-permukaan-2 hover:text-tinta"
           }`}
         >

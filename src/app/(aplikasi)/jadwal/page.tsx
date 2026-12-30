@@ -95,7 +95,7 @@ export default async function HalamanJadwal({
         {bolehUbah && (
           <Link
             href="/jadwal/perubahan/baru"
-            className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
           >
             Catat perubahan
           </Link>
@@ -225,7 +225,7 @@ async function JadwalHarian({
                   <Penanda warna="bg-permukaan-2 text-tinta-2" anak="OK" />
                 )}
                 {b.dokter_baru && (
-                  <Penanda warna="bg-hijau-muda text-hijau" anak="Baru" />
+                  <Penanda warna="bg-navy-muda text-navy" anak="Baru" />
                 )}
 
                 {b.keterangan && (

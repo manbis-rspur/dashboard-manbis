@@ -32,7 +32,7 @@ export function FormTautan({
           href={tautanAwal}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-block rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+          className="mt-3 inline-block rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
         >
           Buka di Google Docs / Drive
         </a>
@@ -46,7 +46,7 @@ export function FormTautan({
             type="url"
             defaultValue={tautanAwal ?? ""}
             placeholder="https://docs.google.com/… atau https://drive.google.com/…"
-            className="min-w-56 flex-1 rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda"
+            className="min-w-56 flex-1 rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda"
           />
           <button
             type="submit"

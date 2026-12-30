@@ -5,7 +5,7 @@ import { tandaiResign } from "@/lib/jadwal-actions";
 import { hasilAwal } from "@/lib/hasil";
 
 const gayaInput =
-  "w-full rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda";
+  "w-full rounded border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda";
 
 export function FormResign({ dokterId }: { dokterId: number }) {
   const [buka, setBuka] = useState(false);
@@ -35,7 +35,7 @@ export function FormResign({ dokterId }: { dokterId: number }) {
 
   if (hasil.berhasil) {
     return (
-      <p className="rounded border border-hijau/30 bg-hijau-muda/50 px-3 py-2 text-sm text-hijau">
+      <p className="rounded border border-hijau/30 bg-hijau-muda/60 px-3 py-2 text-sm text-hijau">
         {hasil.berhasil}
       </p>
     );

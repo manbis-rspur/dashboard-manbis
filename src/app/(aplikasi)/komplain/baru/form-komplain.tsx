@@ -8,7 +8,7 @@ import { komplainAwal } from "@/lib/hasil";
 import { JALUR, MEDIA, KATEGORI, LAINNYA, SUMBER, KEPUASAN, pecahKategori, pokokKategori, labelKategori} from "@/lib/komplain-pilihan";
 
 const gaya =
-  "rounded border border-garis bg-permukaan px-3 py-2 outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda";
+  "rounded border border-garis bg-permukaan px-3 py-2 outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda";
 
 function Label({
   judul,
@@ -137,7 +137,7 @@ function IsiFormulir({
           <Link
             prefetch={false}
             href={`/komplain/${awal!.id}`}
-            className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
           >
             Kembali ke komplain
           </Link>
@@ -160,7 +160,7 @@ function IsiFormulir({
         <div className="mt-5 flex flex-wrap gap-2">
           <Link prefetch={false}
             href="/komplain"
-            className="rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90"
           >
             Lihat daftar komplain
           </Link>
@@ -281,7 +281,7 @@ function IsiFormulir({
                       ? (e) => setAdaLainnya(e.target.checked)
                       : undefined
                   }
-                  className="accent-hijau"
+                  className="accent-navy"
                 />
                 {k}
               </label>
@@ -346,7 +346,7 @@ function IsiFormulir({
         <button
           type="submit"
           disabled={sedang}
-          className="rounded-lg bg-hijau px-5 py-2.5 font-medium text-white hover:opacity-90 disabled:opacity-60"
+          className="rounded-lg bg-navy px-5 py-2.5 font-medium text-white hover:opacity-90 disabled:opacity-60"
         >
           {sedang ? "Menyimpan…" : mengubah ? "Simpan perubahan" : "Simpan komplain"}
         </button>

@@ -10,7 +10,7 @@ import { BERULANG, JENIS_KETERANGAN, PRIORITAS, SEKALI } from "@/lib/tugas";
 import { PilihIrama } from "./pilih-irama";
 
 const gaya =
-  "rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-hijau focus:ring-2 focus:ring-hijau-muda";
+  "rounded-lg border border-garis bg-permukaan px-3 py-2 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda";
 
 export type Anggota = { id: number; nama: string; jabatan: string };
 
@@ -46,12 +46,12 @@ export function FormTugas(isian: Isian) {
         <button
           type="button"
           onClick={() => setBuka(true)}
-          className="flex w-fit items-center gap-2 rounded-lg bg-hijau px-4 py-2.5 text-sm font-medium text-white shadow-lembut hover:opacity-90"
+          className="flex w-fit items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-medium text-white shadow-lembut hover:opacity-90"
         >
           <Ikon nama="tambah" ukuran={16} />
           Tulis tugas baru
         </button>
-        {kabar && <p className="text-sm text-hijau">{kabar}</p>}
+        {kabar && <p className="text-sm text-navy">{kabar}</p>}
       </div>
     );
   }
@@ -183,7 +183,7 @@ function IsiFormulir({
         </button>
       </div>
 
-      {kabar && <p className="text-sm text-hijau">{kabar}</p>}
+      {kabar && <p className="text-sm text-navy">{kabar}</p>}
 
       <input
         name="judul"
@@ -218,7 +218,7 @@ function IsiFormulir({
             value={SEKALI}
             defaultChecked
             onChange={() => setBerjalan(false)}
-            className="mt-0.5 accent-hijau"
+            className="mt-0.5 accent-navy"
           />
           <span>
             {SEKALI}
@@ -233,7 +233,7 @@ function IsiFormulir({
             name="jenis"
             value={BERULANG}
             onChange={() => setBerjalan(true)}
-            className="mt-0.5 accent-hijau"
+            className="mt-0.5 accent-navy"
           />
           <span>
             {BERULANG}
@@ -342,7 +342,7 @@ function IsiFormulir({
         <button
           type="submit"
           disabled={sedang}
-          className="w-fit rounded-lg bg-hijau px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+          className="w-fit rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
         >
           {sedang ? (tahap ?? "Menyimpan…") : "Tambahkan"}
         </button>

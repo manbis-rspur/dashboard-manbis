@@ -87,7 +87,7 @@ export default function Lonceng({
         }
         aria-expanded={buka}
         className={`relative flex h-9 w-9 items-center justify-center rounded-lg border text-tinta-2 hover:bg-permukaan-2 ${
-          buka ? "border-hijau bg-permukaan-2 text-hijau" : "border-garis"
+          buka ? "border-navy bg-permukaan-2 text-navy" : "border-garis"
         }`}
       >
         <Ikon nama="lonceng" ukuran={18} />
@@ -122,7 +122,7 @@ export default function Lonceng({
                     onClick={() => setBuka(false)}
                     className="flex gap-3 border-b border-garis px-4 py-3 last:border-b-0 hover:bg-permukaan-2"
                   >
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-hijau-muda text-hijau">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-navy-muda text-navy">
                       <Ikon nama={k.ikon} ukuran={15} />
                     </span>
                     <span className="min-w-0 flex-1">

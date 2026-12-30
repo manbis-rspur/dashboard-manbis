@@ -1,5 +1,4 @@
 import { bacaIdentitas } from "@/lib/identitas";
-import { gayaWarna } from "@/lib/gaya-warna";
 import { FormMasuk } from "./form-masuk";
 
 export default async function HalamanMasuk({ searchParams }: PageProps<"/login">) {
@@ -9,12 +8,13 @@ export default async function HalamanMasuk({ searchParams }: PageProps<"/login">
 
   return (
     <main className="flex flex-1 items-center justify-center px-5 py-12">
-      {identitas.warnaUtama && <style>{gayaWarna(identitas.warnaUtama)}</style>}
-
       <div className="w-full max-w-sm rounded-2xl border border-garis bg-permukaan p-7 shadow-angkat">
         {/* Garis warna rumah sakit di kepala kartu, sama seperti yang
             ada di bibir atas dashboard. */}
-        <div className="-mx-7 -mt-7 mb-6 h-1 rounded-t-2xl bg-hijau" />
+        {/* Pita navy di kepala kartu. Gradasinya tipis -- dari navy
+            tua ke navy -- supaya tepinya tidak terbaca sebagai balok
+            cat, melainkan sebagai satu sapuan. */}
+        <div className="-mx-7 -mt-7 mb-6 h-1 rounded-t-2xl bg-gradient-to-r from-navy-tua via-navy to-navy-tua" />
 
         {identitas.logoUrl && (
           // eslint-disable-next-line @next/next/no-img-element

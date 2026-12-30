@@ -195,10 +195,10 @@ function Modul({
   return (
     <Link prefetch={false}
       href={href}
-      className="group flex flex-col gap-2 rounded-xl border border-garis bg-permukaan p-5 shadow-lembut transition hover:border-hijau hover:shadow-angkat"
+      className="group flex flex-col gap-2 rounded-xl border border-garis bg-permukaan p-5 shadow-lembut transition hover:border-navy hover:shadow-angkat"
     >
       <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-hijau-muda text-hijau">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-muda text-navy">
           <Ikon nama={ikon} ukuran={18} />
         </span>
         <p className="font-medium">{judul}</p>
@@ -320,7 +320,7 @@ export default async function Beranda() {
   return (
     <div className="flex flex-col gap-8">
       <section className="overflow-hidden rounded-2xl border border-garis bg-permukaan shadow-lembut">
-        <div className="flex flex-wrap items-end justify-between gap-4 bg-hijau-muda/60 px-6 py-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 bg-navy-muda/60 px-6 py-6">
           <div>
             <p className="flex items-center gap-1.5 text-xs text-tinta-3">
               <Ikon nama="waktu" ukuran={13} />
@@ -333,7 +333,7 @@ export default async function Beranda() {
           </div>
           <Link prefetch={false}
             href="/penomoran/ambil-nomor"
-            className="flex items-center gap-2 rounded-lg bg-hijau px-4 py-2.5 text-sm font-medium text-white shadow-lembut hover:opacity-90"
+            className="flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-medium text-white shadow-lembut hover:opacity-90"
           >
             <Ikon nama="tambah" ukuran={16} />
             Ambil nomor surat

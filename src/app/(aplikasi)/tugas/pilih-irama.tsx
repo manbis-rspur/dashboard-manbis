@@ -40,7 +40,7 @@ export function PilihIrama({
             value="mingguan"
             checked={!bulanan}
             onChange={() => setPola("mingguan")}
-            className="accent-hijau"
+            className="accent-navy"
           />
           Hari dalam minggu
         </label>
@@ -51,7 +51,7 @@ export function PilihIrama({
             value="bulanan"
             checked={bulanan}
             onChange={() => setPola("bulanan")}
-            className="accent-hijau"
+            className="accent-navy"
           />
           Tanggal dalam bulan
         </label>
@@ -70,7 +70,7 @@ export function PilihIrama({
                   name="tanggal_bulan"
                   value={n}
                   defaultChecked={tanggalAwal.includes(n)}
-                  className="accent-hijau"
+                  className="accent-navy"
                 />
                 {n}
               </label>
@@ -92,7 +92,7 @@ export function PilihIrama({
                   name="hari"
                   value={h.n}
                   defaultChecked={hariAwal.includes(h.n)}
-                  className="accent-hijau"
+                  className="accent-navy"
                 />
                 {h.label}
               </label>
