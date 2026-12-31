@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { ambilNomor, type HasilAmbil } from "@/lib/nomor-actions";
+import { hariIni } from "@/lib/tugas";
 
 export type Jenis = {
   id: number;
@@ -121,7 +122,14 @@ export function FormAmbil({ daftarJenis }: { daftarJenis: Jenis[] }) {
         <input
           name="tanggal_surat"
           type="date"
-          defaultValue={new Date().toISOString().slice(0, 10)}
+          /* hariIni(), bukan toISOString(): yang kedua menghitung
+             dalam UTC, jadi antara pukul 00.00 dan 07.00 WIB ia
+             mengembalikan tanggal kemarin. Pada 1 Januari di jam-jam
+             itu, kolom ini akan terisi 31 Desember -- dan nomor yang
+             keluar melanjutkan deret tahun lalu, bukan memulai deret
+             baru. Nomor yang telanjur keluar tidak bisa dihapus,
+             cuma dibatalkan. */
+          defaultValue={hariIni()}
           className="w-fit rounded-lg border border-garis bg-permukaan px-3 py-2 outline-none focus:border-navy focus:ring-2 focus:ring-navy-muda"
         />
       </label>

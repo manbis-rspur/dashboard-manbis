@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { bolehAkses } from "@/lib/akses";
 import { getPenggunaAktif } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { hariIni } from "@/lib/tugas";
 
 import type { Hasil, HasilCatat } from "@/lib/hasil";
 
@@ -153,7 +154,7 @@ export async function tambahSesi(_s: Hasil, formData: FormData): Promise<Hasil> 
   }
 
   const berlakuMulai =
-    teksAtauNull(formData, "berlaku_mulai") ?? new Date().toISOString().slice(0, 10);
+    teksAtauNull(formData, "berlaku_mulai") ?? hariIni();
 
   const supabase = await createClient();
 
