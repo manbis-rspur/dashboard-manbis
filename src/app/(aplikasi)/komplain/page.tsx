@@ -67,12 +67,24 @@ export default async function HalamanKomplain() {
             Pencatatan dan tindak lanjut keluhan pelanggan RSPUR.
           </p>
         </div>
-        <Link prefetch={false}
-          href="/komplain/baru"
-          className="rounded-lg bg-navy px-4 py-2.5 text-sm font-medium text-white hover:bg-navy-tua"
-        >
-          Catat komplain
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Arsip 2026 berdiri sendiri, bukan dicampur ke daftar di
+              bawah: bentuk datanya berbeda -- tanpa pelapor, tanpa
+              pasien, tanpa tanggal. Tautannya ditaruh di sini supaya
+              tetap ditemukan orang yang mencari angka tahun lalu. */}
+          <Link prefetch={false}
+            href="/komplain/arsip"
+            className="rounded-lg border border-garis px-4 py-2.5 text-sm font-medium text-tinta-2 hover:bg-permukaan-2"
+          >
+            Arsip 2026
+          </Link>
+          <Link prefetch={false}
+            href="/komplain/baru"
+            className="rounded-lg bg-navy px-4 py-2.5 text-sm font-medium text-white hover:bg-navy-tua"
+          >
+            Catat komplain
+          </Link>
+        </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
