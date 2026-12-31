@@ -68,15 +68,16 @@ export default async function HalamanKomplain() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {/* Arsip 2026 berdiri sendiri, bukan dicampur ke daftar di
-              bawah: bentuk datanya berbeda -- tanpa pelapor, tanpa
-              pasien, tanpa tanggal. Tautannya ditaruh di sini supaya
-              tetap ditemukan orang yang mencari angka tahun lalu. */}
+          {/* Rekap setahun berdiri sendiri, bukan dicampur ke daftar
+              di bawah: ia menjumlahkan dua sumber sekaligus, dan
+              separuh datanya datang dari rekapan Excel yang tidak
+              punya pelapor, pasien, maupun tanggal. Daftar di bawah
+              tetap murni berisi komplain yang tercatat lengkap. */}
           <Link prefetch={false}
             href="/komplain/arsip"
             className="rounded-lg border border-garis px-4 py-2.5 text-sm font-medium text-tinta-2 hover:bg-permukaan-2"
           >
-            Arsip 2026
+            Rekap 2026
           </Link>
           <Link prefetch={false}
             href="/komplain/baru"
